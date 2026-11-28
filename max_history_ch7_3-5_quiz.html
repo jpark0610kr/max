@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>History Ch. 7 – Central Asia 7.3–7.5</title>
+<style>
+html,body{background:#e9f2f7!important;margin:0;color:#14324a;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.w{max-width:680px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 2px}.sub{color:#4a6a82;font-size:14px;margin-bottom:12px}
+.tabs,.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid #14324a;background:#fff;color:#14324a;padding:8px 14px}
+button:focus-visible{outline:3px solid #f4a300;outline-offset:2px}
+.tabs button.on,.chips button.on{background:#14324a;color:#fff}
+.chips button{padding:5px 10px;font-size:14px;border-width:1px}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 8px #14324a22;margin-top:10px}
+.bar{height:8px;background:#cfdde7;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#2a9d8f;width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:14px;margin:6px 0}
+.q{font-size:19px;line-height:1.4;margin:10px 0 14px}
+.o{display:block;width:100%;text-align:left;margin:8px 0;padding:12px}
+.o.ok{background:#c9efe3;border-color:#2a9d8f}.o.no{background:#fadadd;border-color:#d6455d}
+input[type=text]{font:inherit;width:100%;box-sizing:border-box;padding:12px;border:2px solid #14324a;border-radius:10px}
+.fb{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:15px}
+.fb.ok{background:#c9efe3}.fb.no{background:#fadadd}
+.nav{display:flex;justify-content:space-between;margin-top:14px}
+.go{background:#14324a;color:#fff}
+.fc{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:21px;cursor:pointer}
+.fc small{display:block;font-size:13px;color:#4a6a82;margin-top:10px}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mg button{text-align:left;font-size:14px;padding:10px}
+.mg button.sel{background:#f4a300;border-color:#b57600}.mg button.done{background:#c9efe3;border-color:#2a9d8f;opacity:.6}
+.mg button.bad{background:#fadadd}
+.big{font-size:40px;font-weight:700}
+</style></head><body><div class="w">
+<h1>History: Central Asia</h1><div class="sub">Chapter 7, sections 7.3 to 7.5 · Eastern Hemisphere History &amp; Geography</div>
+<div class="tabs" id="tabs"></div><div class="chips" id="chips"></div><div id="app"></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+
+/* [section, term, definition] */
+const T=[
+['7.3','Mikhail Gorbachev','Soviet leader who created perestroika and glasnost; last leader of the Soviet Union'],
+['7.3','perestroika','Means “restructuring”; plan to restructure the Soviet Union’s business and economy'],
+['7.3','glasnost','Means “openness”; plan to have openness in political activities of the Soviet government'],
+['7.3','Boris Yeltsin','First president of Russia'],
+['7.3','Commonwealth of Independent States','Organization of twelve former Soviet republics'],
+['7.3','1991','Fall of the Soviet Union'],
+['7.3','atheism','Official Communist position on religion: there is no God'],
+['7.3','Brother Andrew','Netherlander who smuggled Bibles into Eastern Europe and the Soviet Union in a blue Volkswagen Beetle'],
+['7.4','Moscow','Capital and largest city of Russia'],
+['7.4','Bosporus and Dardanelles','Two narrow straits that are controlled by Turkey'],
+['7.4','caviar','Salted fish eggs'],
+['7.4','Vladimir Putin','President of Russia from 2000–2008; returned to the presidency in 2012'],
+['7.4','KGB','Soviet agency that was in charge of national security and spying'],
+['7.4','Siberia','Extreme northern part of eastern Russia; “sleeping land”'],
+['7.4','Yakutsk','World’s coldest city'],
+['7.4','Trans-Siberian Railway','World’s longest railway'],
+['7.5','gulag','Forced labor camp created by Stalin to punish those who spoke against his rule'],
+['7.5','Revolt of 1916','Revolt in Central Asia after Czar Nicholas II required all non-Russian men to register to fight for Russia in World War I'],
+['7.5','Karakum Desert','Desert that covers about 70 percent of Turkmenistan'],
+['7.5','Pamir Mountains','Mountain range mainly in Tajikistan; locals call it “The Roof of the World”'],
+['7.5','Kazakhstan','World’s largest landlocked country; capital is Astana'],
+['7.5','Uzbekistan','“Land of the Free”; double landlocked; capital is Tashkent'],
+['7.5','Kyrgyzstan','“Switzerland of Central Asia”; capital is Bishkek'],
+['7.5','Turkmenistan','Southernmost country in Central Asia; capital is Ashgabat'],
+['7.5','Tajikistan','Smallest former Soviet republic in Central Asia; capital is Dushanbe']
+];
+
+const M=(s,q,a,w,c)=>({s,k:'mc',q,a,w,c});
+const F=(s,q,a)=>({s,k:'tf',q,a});
+const B=(s,q,a,c)=>({s,k:'fill',q,a:Array.isArray(a)?a:[a],c});
+const Q=[
+/* 7.3 */
+M('7.3','The Russian word perestroika means:','Restructuring',['Openness','Freedom','Revolution']),
+M('7.3','The Russian word glasnost means:','Openness',['Restructuring','Freedom','Revolution']),
+M('7.3','Who was the last leader of the Soviet Union?','Mikhail Gorbachev',['Boris Yeltsin','Vladimir Putin','Nikita Khrushchev']),
+M('7.3','Who was the first president of Russia?','Boris Yeltsin',['Mikhail Gorbachev','Vladimir Putin','Vladimir Lenin']),
+M('7.3','What was the organization of twelve former Soviet republics called?','Commonwealth of Independent States',['Union of Soviet Socialist Republics','Russian Federation','Eastern Orthodox Union']),
+M('7.3','In what year did the Soviet Union fall?','1991',['1989','1990','2000']),
+M('7.3','In what year was Gorbachev elected president of the Soviet Union?','1990',['1989','1991','2000']),
+M('7.3','Which event happened FIRST?','The Soviet army and air force begin to question Communism (1989)',['Gorbachev is elected president of the Soviet Union','Yeltsin becomes the first president of Russia','The Soviet Union ceases to exist']),
+M('7.3','Which event happened LAST?','The Soviet Union ceases to exist',['Yeltsin becomes the first president of Russia','Gorbachev is elected president of the Soviet Union','The Soviet army and air force begin to question Communism']),
+M('7.3','What replaced the Communist flag of the Soviet Union on December 25, 1991?','The red, blue, and white flag of the Russian Federation',['A plain red flag','A black and gold flag','A green and white flag']),
+M('7.3','What was the official Communist position on religion?','Atheism: there is no God',['Eastern Orthodoxy','Islam','Buddhism']),
+M('7.3','Gorbachev’s plan to strengthen the economy allowed limited what?','Capitalism',['Atheism','Collectivism','Propaganda']),
+M('7.3','Brother Andrew, who smuggled Bibles into the Soviet Union, was from which country?','The Netherlands',['Germany','Russia','England']),
+M('7.3','What did Brother Andrew smuggle into Eastern Europe and the Soviet Union?','Bibles and Christian books',['Food and medicine','Weapons','Money']),
+M('7.3','What did Brother Andrew drive across the borders of Communist countries?','A blue Volkswagen Beetle',['A red truck','A black van','A white bus']),
+F('7.3','Under Communism, people in the Soviet Union were told where to work and where to live.',true),
+F('7.3','Most Soviet children were required to go to government nurseries and kindergartens.',true),
+F('7.3','The Communist government controlled all education, sports, music, writing, and art.',true),
+F('7.3','Meat was cheap and always available in Soviet stores.',false),
+F('7.3','Soviet citizens could move from one apartment to another without the government’s permission.',false),
+F('7.3','A group of Communist leaders had Gorbachev arrested, but their plan to take over the Soviet Union failed.',true),
+F('7.3','Yeltsin began democratic reforms and changed Russia’s economy to a free-market system.',true),
+F('7.3','Communists encouraged religious freedom in the Soviet Union.',false),
+F('7.3','Brother Andrew was never harmed during the many years he supplied Bibles to Christians.',true),
+B('7.3','Perestroika means “___.”','restructuring'),
+B('7.3','Glasnost means “___.”','openness'),
+B('7.3','Mikhail ___ was the last leader of the Soviet Union.','Gorbachev'),
+B('7.3','Boris ___ was the first president of Russia.','Yeltsin'),
+B('7.3','The Commonwealth of ___ States was an organization of twelve former Soviet republics.','Independent'),
+B('7.3','The Soviet Union ceased to exist in December of ___.','1991'),
+/* 7.4 */
+M('7.4','What is the capital and largest city of Russia?','Moscow',['Yakutsk','Vladivostok','Kiev']),
+M('7.4','Most people in Russia are descendants of a group known as the:','Slavs',['Mongols','Turks','Persians']),
+M('7.4','Which two narrow straits are controlled by Turkey?','Bosporus and Dardanelles',['Bering and Magellan','Gibraltar and Hormuz','Volga and Caspian']),
+M('7.4','Why does Russia have fewer ports than other countries with a similar amount of coastline?','Much of its coastal waters remain frozen during the year',['It has no coast','Its mountains block the sea','Turkey owns its ports']),
+M('7.4','What is caviar?','Salted fish eggs',['Smoked fish','Fish soup','Salted fish bones']),
+M('7.4','Fish from which sea provide the famous Russian dish black caviar?','Caspian Sea',['Black Sea','Aral Sea','Baltic Sea']),
+M('7.4','Vladimir Putin was president of Russia from 2000 to:','2008',['1999','2012','2014']),
+M('7.4','What was the KGB?','Soviet agency in charge of national security and spying',['Soviet army','Russian railway company','Soviet newspaper']),
+M('7.4','Where did Putin’s political career begin?','As a member of the KGB',['As a Bolshevik','As a farmer','As a czar']),
+M('7.4','In what year did Putin send his military to occupy the Crimean region of Ukraine?','2014',['1992','2000','2008']),
+M('7.4','The name Siberia comes from a native phrase meaning:','Sleeping land',['Frozen land','Land of the Rus','Land of the Free']),
+M('7.4','Which city in Siberia is the world’s coldest city?','Yakutsk',['Moscow','Vladivostok','Tashkent']),
+M('7.4','What is the world’s longest railway?','Trans-Siberian Railway',['Great Silk Road','Moscow Express','Volga Railway']),
+M('7.4','About how long is the Trans-Siberian Railway?','5,771 miles',['771 miles','2,000 miles','15,771 miles']),
+M('7.4','The Trans-Siberian Railway begins in Moscow and ends in which town?','Vladivostok',['Yakutsk','Beijing','Tashkent']),
+M('7.4','How long does the complete Trans-Siberian trip take?','About six days',['About one day','About two weeks','About one month']),
+M('7.4','What was the icebreaker ferry that carried the train across Lake Baikal called?','SS Baikal',['SS Siberia','SS Volga','SS Moscow']),
+M('7.4','The U.S. Central Intelligence Agency (CIA) was established in 1947 by which president?','Harry Truman',['Dwight Eisenhower','Franklin Roosevelt','John Kennedy']),
+F('7.4','Over 75 percent of the people in Russia live in cities and towns.',true),
+F('7.4','Forests cover about one-half of Russia’s land.',true),
+F('7.4','Russia has more ports than other countries with a similar amount of coastline.',false),
+F('7.4','Under Putin, freedom of religion and freedom of speech are nearly nonexistent.',true),
+F('7.4','The KGB was dissolved when the Soviet Union ceased to exist.',true),
+F('7.4','Siberian rivers are frozen for about nine months of each year.',true),
+F('7.4','Siberia is known for the Siberian husky and the Siberian tiger.',true),
+F('7.4','The CIA functions as a law enforcer.',false),
+F('7.4','In 1933, the temperature in Siberia dropped to –90°F.',true),
+B('7.4','The capital and largest city of Russia is ___.','Moscow'),
+B('7.4','Salted fish eggs are called ___.','caviar'),
+B('7.4','Vladimir ___ was president of Russia from 2000 to 2008 and again from 2012.','Putin'),
+B('7.4','The world’s coldest city is ___.','Yakutsk'),
+B('7.4','The name Siberia means “___ land.”','sleeping'),
+B('7.4','The Trans-Siberian Railway is the world’s longest ___.','railway'),
+/* 7.5 */
+M('7.5','What is the primary religion in the five former Soviet republics of Central Asia?','Islam',['Buddhism','Eastern Orthodoxy','Hinduism']),
+M('7.5','Who introduced Islam to the area of the five former Soviet republics?','Arab invaders',['Russian czars','Mongols','Vikings']),
+M('7.5','What was the forced labor camp created by Stalin to punish those who spoke against his rule?','Gulag',['Kremlin','Bolshevik','Purge']),
+M('7.5','What caused the Revolt of 1916?','Czar Nicholas II required all non-Russian men to register to fight in World War I',['Stalin created the gulags','The Soviet Union collapsed','Lenin took over the government']),
+M('7.5','The Karakum Desert covers about 70 percent of which country?','Turkmenistan',['Kazakhstan','Uzbekistan','Tajikistan']),
+M('7.5','The Pamir Mountains, called “The Roof of the World,” are located mainly in which country?','Tajikistan',['Kyrgyzstan','Kazakhstan','Turkmenistan']),
+M('7.5','Which country is the world’s largest landlocked country?','Kazakhstan',['Uzbekistan','Tajikistan','Mongolia']),
+M('7.5','What is the capital of Kazakhstan?','Astana',['Tashkent','Bishkek','Ashgabat']),
+M('7.5','The country name Uzbekistan means:','Land of the Free',['Land of the Rising Sun','Roof of the World','Land of the Rus']),
+M('7.5','After Russia, which is the most heavily populated Central Asian country?','Uzbekistan',['Kazakhstan','Kyrgyzstan','Tajikistan']),
+M('7.5','What is the capital of Uzbekistan?','Tashkent',['Astana','Dushanbe','Bishkek']),
+M('7.5','Which country is nicknamed the “Switzerland of Central Asia” because of its many mountain ranges?','Kyrgyzstan',['Tajikistan','Uzbekistan','Turkmenistan']),
+M('7.5','What is the capital of Kyrgyzstan?','Bishkek',['Ashgabat','Dushanbe','Tashkent']),
+M('7.5','Which people lost up to 40 percent of their population in the Revolt of 1916?','Kyrgyz people',['Kazakh people','Uzbek people','Tajik people']),
+M('7.5','Which country is the southernmost country in Central Asia?','Turkmenistan',['Kazakhstan','Kyrgyzstan','Uzbekistan']),
+M('7.5','What is the capital of Turkmenistan?','Ashgabat',['Dushanbe','Bishkek','Astana']),
+M('7.5','Which is the smallest former Soviet republic in Central Asia?','Tajikistan',['Kyrgyzstan','Turkmenistan','Uzbekistan']),
+M('7.5','The capital of Tajikistan, Dushanbe, is a Tajik word meaning:','Monday',['Mountain','Market','Friday']),
+M('7.5','Lake Iskanderkul in Tajikistan was named after which early conqueror?','Alexander the Great',['Genghis Khan','Darius I','Stalin']),
+M('7.5','The Tajik language is closely related to which language?','Farsi',['Russian','Arabic','Chinese']),
+M('7.5','Kyrgyzstan’s primary export is metal ores, especially:','Gold',['Cotton','Oil','Uranium']),
+M('7.5','The ancient Kyrgyz raids on China’s borders led to the construction of the:','Great Wall of China',['Trans-Siberian Railway','Berlin Wall','Grand Canal']),
+M('7.5','Which Central Asian country is a world producer of cotton and also exports gold, oil, gas, and uranium?','Uzbekistan',['Kyrgyzstan','Tajikistan','Turkmenistan']),
+F('7.5','Islam is the primary religion in all five former Soviet republics of Central Asia.',true),
+F('7.5','Gulags were forced labor camps created by Stalin.',true),
+F('7.5','Tajikistan is the world’s largest landlocked country.',false),
+F('7.5','The Karakum Desert covers about 70 percent of Kazakhstan.',false),
+F('7.5','Uzbekistan is one of only two double landlocked countries in the world.',true),
+F('7.5','After the USSR dissolved, all media in Turkmenistan became controlled by the government.',true),
+F('7.5','Kyrgyzstan has more than eighty-five mountain ranges.',true),
+F('7.5','Alexander the Great and Genghis Khan once occupied the land of Uzbekistan.',true),
+F('7.5','Most Kazakhs happily gave ownership of their herds to Stalin.',false),
+B('7.5','The primary religion in the five former Soviet republics is ___.','Islam'),
+B('7.5','A Russian forced labor camp was called a ___.','gulag'),
+B('7.5','The name Uzbekistan means “Land of the ___.”','Free'),
+B('7.5','Kyrgyzstan is nicknamed the “___ of Central Asia.”','Switzerland'),
+B('7.5','The Revolt of ___ happened after Czar Nicholas II ordered non-Russian men to register for military service.','1916'),
+B('7.5','The ___ Desert covers about 70 percent of Turkmenistan.','Karakum'),
+B('7.5','The ___ Mountains are locally called “The Roof of the World.”','Pamir'),
+B('7.5','The capital of Tajikistan is ___.','Dushanbe'),
+B('7.5','The capital of Turkmenistan is ___.','Ashgabat')
+];
+
+const SECS=['All','7.3','7.4','7.5'];
+
+let mode='fc',sec='All',st={};
+const pool=a=>sec==='All'?a:a.filter(x=>(Array.isArray(x)?x[0]:x.s)===sec);
+
+function head(){
+ $('#tabs').innerHTML=[['fc','Flashcards'],['qz','Quiz'],['mt','Matching']].map(([k,n])=>`<button class="${mode===k?'on':''}" data-m="${k}">${n}</button>`).join('');
+ $('#chips').innerHTML=SECS.map(s=>`<button class="${sec===s?'on':''}" data-s="${s}">${s==='All'?'All sections':s}</button>`).join('');
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.m){mode=b.dataset.m;start()}
+ else if(b.dataset.s){sec=b.dataset.s;start()}
+});
+function start(){head();({fc:fcInit,qz:qzInit,mt:mtInit})[mode]()}
+
+/* Flashcards */
+function fcInit(){st={d:shuf(pool(T)),i:0,f:false,k:0};fcDraw()}
+function fcDraw(){
+ const c=st.d[st.i];
+ $('#app').innerHTML=`<div class="meta"><span>Card ${st.i+1} of ${st.d.length}</span><span>Know it: ${st.k}</span></div>
+ <div class="bar"><i style="width:${(st.i)/st.d.length*100}%"></i></div>
+ <div class="card fc" id="fc" tabindex="0" role="button"><div>${st.f?esc(c[2]):'<b>'+esc(c[1])+'</b>'}<small>${st.f?'Section '+c[0]:'Tap to flip'}</small></div></div>
+ <div class="nav"><button id="pv">Back</button><button id="kn">I know it</button><button class="go" id="nx">Next</button></div>`;
+ const flip=()=>{st.f=!st.f;fcDraw()};
+ $('#fc').onclick=flip;$('#fc').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
+ $('#pv').onclick=()=>{if(st.i>0){st.i--;st.f=false;fcDraw()}};
+ const nx=()=>{st.f=false;if(st.i<st.d.length-1){st.i++;fcDraw()}else{$('#app').innerHTML=`<div class="card" style="text-align:center"><div class="big">${st.k}/${st.d.length}</div><p>cards you knew</p><button class="go" onclick="fcInit()">Shuffle again</button></div>`}};
+ $('#nx').onclick=nx;$('#kn').onclick=()=>{st.k++;nx()};
+}
+
+/* Quiz */
+function qzInit(){
+ const qs=shuf(pool(Q));
+ st={q:qs,i:0,s:0,done:false,wrong:[]};qzDraw();
+}
+function qzDraw(){
+ if(st.i>=st.q.length)return qzEnd();
+ const q=st.q[st.i];st.done=false;
+ let body='';
+ if(q.k==='mc'){st.o=shuf([q.a,...q.w]);body=st.o.map((o,n)=>`<button class="o" data-n="${n}">${esc(o)}</button>`).join('')}
+ else if(q.k==='tf')body=`<button class="o" data-n="1">True</button><button class="o" data-n="0">False</button>`;
+ else body=`<input type="text" id="fi" autocomplete="off" aria-label="Your answer"><div class="nav"><button class="go" id="ck">Check</button></div>`;
+ $('#app').innerHTML=`<div class="meta"><span>Question ${st.i+1} of ${st.q.length} · ${q.s}</span><span>Score: ${st.s}</span></div>
+ <div class="bar"><i style="width:${st.i/st.q.length*100}%"></i></div>
+ <div class="card"><div class="q">${esc(q.q)}</div>${body}<div id="fb"></div><div class="nav"><span></span><button class="go" id="nx" style="display:none">${st.i===st.q.length-1?'See results':'Next'}</button></div></div>`;
+ $('#nx').onclick=()=>{st.i++;qzDraw()};
+ if(q.k==='fill'){const go=()=>{if(st.done)return;fin(q,norm($('#fi').value),$('#fi').value.trim()!=='' )};$('#ck').onclick=go;$('#fi').onkeydown=e=>{if(e.key==='Enter')go()};$('#fi').focus()}
+ else document.querySelectorAll('.o').forEach(b=>b.onclick=()=>{if(st.done)return;const n=+b.dataset.n;
+  const ok=q.k==='mc'?st.o[n]===q.a:(n===1)===q.a;
+  document.querySelectorAll('.o').forEach((x,m)=>{const isC=q.k==='mc'?st.o[m]===q.a:(m===1)===q.a;if(isC)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+  fin(q,null,true,ok)});
+}
+function fin(q,val,has,okIn){
+ if(q.k==='fill'&&!has)return;
+ st.done=true;
+ const ok=q.k==='fill'?q.a.some(a=>norm(a)===val):okIn;
+ const ans=q.k==='tf'?(q.a?'True':'False'):q.k==='mc'?q.a:q.a[0];
+ if(ok)st.s++;else st.wrong.push(q);
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'Correct!':'Not quite. Answer: <b>'+esc(ans)+'</b>'}</div>${q.c?'<div class="fb" style="background:#fff6dc">This one wasn’t on the scanned pages. Double-check with the book.</div>':''}`;
+ if(q.k==='fill'){$('#fi').disabled=true;$('#ck').style.display='none'}
+ $('#nx').style.display='';$('#nx').focus();
+}
+function qzEnd(){
+ const p=Math.round(st.s/st.q.length*100);
+ $('#app').innerHTML=`<div class="card" style="text-align:center"><div class="big">${st.s}/${st.q.length}</div><p>${p}%${p>=90?' Amazing!':p>=70?' Nice work!':' Keep practicing, you’ll get it!'}</p>
+ <button class="go" onclick="qzInit()">Try again</button>
+ ${st.wrong.length?`<button onclick="rev()">Review ${st.wrong.length} missed</button>`:''}</div><div id="rv"></div>`;
+ if(p>=90)confetti();
+}
+function rev(){
+ $('#rv').innerHTML=st.wrong.map(q=>`<div class="card"><div class="q" style="font-size:16px">${esc(q.q)}</div><div class="fb ok">${esc(q.k==='tf'?(q.a?'True':'False'):q.k==='mc'?q.a:q.a[0])}</div></div>`).join('');
+}
+function confetti(){
+ const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;pointer-events:none;width:100%;height:100%';
+ c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext('2d');
+ const ps=Array.from({length:120},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height/2,v:2+Math.random()*4,r:4+Math.random()*5,c:['#f4a300','#2a9d8f','#d6455d','#14324a'][Math.random()*4|0]}));
+ let f=0;(function t(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.v;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r)});if(++f<150)requestAnimationFrame(t);else c.remove()})();
+}
+
+/* Matching */
+function mtInit(){
+ const set=shuf(pool(T)).slice(0,8);
+ st={set,t:shuf(set),d:shuf(set),a:null,n:0,tries:0};mtDraw();
+}
+function mtDraw(){
+ $('#app').innerHTML=`<div class="meta"><span>Matched ${st.n} of ${st.set.length}</span><span>Misses: ${st.tries}</span></div>
+ <div class="bar"><i style="width:${st.n/st.set.length*100}%"></i></div>
+ <div class="card"><p style="margin-top:0">Tap a term, then tap its meaning.</p><div class="mg">
+ <div>${st.t.map((x,i)=>`<button style="width:100%;margin-bottom:8px" data-t="${i}" class="${x.done?'done':''}">${esc(x[1])}</button>`).join('')}</div>
+ <div>${st.d.map((x,i)=>`<button style="width:100%;margin-bottom:8px" data-d="${i}" class="${x.done?'done':''}">${esc(x[2])}</button>`).join('')}</div></div>
+ ${st.n===st.set.length?`<p style="text-align:center"><b>All matched!</b></p><button class="go" onclick="mtInit()">New set</button>`:''}</div>`;
+ if(st.a!==null)document.querySelector(`[data-t="${st.a}"]`).classList.add('sel');
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(st.t[b.dataset.t].done)return;st.a=+b.dataset.t;mtDraw()});
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{
+  if(st.a===null||st.d[b.dataset.d].done)return;
+  const t=st.t[st.a],d=st.d[b.dataset.d];
+  if(t===d){t.done=true;st.n++;st.a=null;mtDraw()}
+  else{st.tries++;st.a=null;mtDraw();const nb=document.querySelector(`[data-d="${b.dataset.d}"]`);nb.classList.add('bad');setTimeout(()=>nb&&nb.classList.remove('bad'),600)}
+ });
+}
+start();
+</script></body></html>
