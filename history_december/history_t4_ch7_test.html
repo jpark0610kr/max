@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>History T4 – Ch. 7 Central Asia</title>
+<style>
+html,body{background:#e9f2f7!important;margin:0;color:#14324a;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.w{max-width:680px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 2px}.sub{color:#4a6a82;font-size:14px;margin-bottom:12px}
+.tabs,.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid #14324a;background:#fff;color:#14324a;padding:8px 14px}
+button:focus-visible{outline:3px solid #f4a300;outline-offset:2px}
+.tabs button.on,.chips button.on{background:#14324a;color:#fff}
+.chips button{padding:5px 10px;font-size:14px;border-width:1px}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 8px #14324a22;margin-top:10px}
+.bar{height:8px;background:#cfdde7;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#2a9d8f;width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:14px;margin:6px 0}
+.q{font-size:19px;line-height:1.4;margin:10px 0 14px}
+.o{display:block;width:100%;text-align:left;margin:8px 0;padding:12px}
+.o.ok{background:#c9efe3;border-color:#2a9d8f}.o.no{background:#fadadd;border-color:#d6455d}
+input[type=text]{font:inherit;width:100%;box-sizing:border-box;padding:12px;border:2px solid #14324a;border-radius:10px}
+.fb{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:15px}
+.fb.ok{background:#c9efe3}.fb.no{background:#fadadd}
+.nav{display:flex;justify-content:space-between;margin-top:14px}
+.go{background:#14324a;color:#fff}
+.fc{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:21px;cursor:pointer}
+.fc small{display:block;font-size:13px;color:#4a6a82;margin-top:10px}
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mg button{text-align:left;font-size:14px;padding:10px}
+.mg button.sel{background:#f4a300;border-color:#b57600}.mg button.done{background:#c9efe3;border-color:#2a9d8f;opacity:.6}
+.mg button.bad{background:#fadadd}
+.big{font-size:40px;font-weight:700}
+</style></head><body><div class="w">
+<h1>History Test 4: Central Asia</h1><div class="sub">Chapter 7 (7.1–7.5) + Geography p. A6, Asia Physical p. A35, U.S. States &amp; Capitals pp. A58–A59 · Test Thu, Dec 3</div>
+<div class="tabs" id="tabs"></div><div class="chips" id="chips"></div><div id="app"></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const norm=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const M=(s,q,a,w,c)=>({s,k:'mc',q,a,w,c});
+const F=(s,q,a)=>({s,k:'tf',q,a});
+const B=(s,q,a,c)=>({s,k:'fill',q,a:Array.isArray(a)?a:[a],c});
+/* ===== U.S. States and Capitals (Atlas pp. A58–A59) ===== */
+const US=[
+['Alabama','Montgomery'],['Alaska','Juneau'],['Arizona','Phoenix'],['Arkansas','Little Rock'],['California','Sacramento'],
+['Colorado','Denver'],['Connecticut','Hartford'],['Delaware','Dover'],['Florida','Tallahassee'],['Georgia','Atlanta'],
+['Hawaii','Honolulu'],['Idaho','Boise'],['Illinois','Springfield'],['Indiana','Indianapolis'],['Iowa','Des Moines'],
+['Kansas','Topeka'],['Kentucky','Frankfort'],['Louisiana','Baton Rouge'],['Maine','Augusta'],['Maryland','Annapolis'],
+['Massachusetts','Boston'],['Michigan','Lansing'],['Minnesota','Saint Paul'],['Mississippi','Jackson'],['Missouri','Jefferson City'],
+['Montana','Helena'],['Nebraska','Lincoln'],['Nevada','Carson City'],['New Hampshire','Concord'],['New Jersey','Trenton'],
+['New Mexico','Santa Fe'],['New York','Albany'],['North Carolina','Raleigh'],['North Dakota','Bismarck'],['Ohio','Columbus'],
+['Oklahoma','Oklahoma City'],['Oregon','Salem'],['Pennsylvania','Harrisburg'],['Rhode Island','Providence'],['South Carolina','Columbia'],
+['South Dakota','Pierre'],['Tennessee','Nashville'],['Texas','Austin'],['Utah','Salt Lake City'],['Vermont','Montpelier'],
+['Virginia','Richmond'],['Washington','Olympia'],['West Virginia','Charleston'],['Wisconsin','Madison'],['Wyoming','Cheyenne']
+];
+const US_T=US.map(([s,c])=>['US',s,c]);
+const US_Q=US.flatMap(([s,c])=>{
+ const others=shuf(US.filter(x=>x[1]!==c)).slice(0,3).map(x=>x[1]);
+ return [
+  {s:'US',k:'mc',q:`What is the capital of ${s}?`,a:c,w:others},
+  {s:'US',k:'fill',q:`Write the capital of ${s}.`,a:c==='Saint Paul'?['Saint Paul','St Paul','St. Paul']:[c]}
+ ];
+});
+
+/* ===== Geography p. A6: Earth's Oceans & Seven Continents (not in the scanned pages) ===== */
+const GEO_T=[
+['A6','Pacific Ocean','Largest and deepest ocean'],
+['A6','Atlantic Ocean','Second-largest ocean; between the Americas and Europe/Africa'],
+['A6','Indian Ocean','Ocean south of Asia, between Africa and Australia'],
+['A6','Southern Ocean','Ocean that surrounds Antarctica'],
+['A6','Arctic Ocean','Smallest ocean; around the North Pole'],
+['A6','Asia','Largest continent'],
+['A6','Australia','Smallest continent'],
+['A6','Europe','Second-smallest continent'],
+['A6','Antarctica','Coldest continent; covered in ice; around the South Pole'],
+['A6','Africa','Second-largest continent']
+];
+const GEO_Q=[
+{s:'A6',k:'mc',q:'Which is the largest ocean?',a:'Pacific Ocean',w:['Atlantic Ocean','Indian Ocean','Arctic Ocean'],c:1},
+{s:'A6',k:'mc',q:'Which is the smallest ocean?',a:'Arctic Ocean',w:['Indian Ocean','Southern Ocean','Atlantic Ocean'],c:1},
+{s:'A6',k:'mc',q:'Which ocean surrounds Antarctica?',a:'Southern Ocean',w:['Arctic Ocean','Indian Ocean','Pacific Ocean'],c:1},
+{s:'A6',k:'mc',q:'Which ocean lies between North America and Europe?',a:'Atlantic Ocean',w:['Pacific Ocean','Indian Ocean','Arctic Ocean'],c:1},
+{s:'A6',k:'mc',q:'Which ocean lies south of Asia, between Africa and Australia?',a:'Indian Ocean',w:['Atlantic Ocean','Arctic Ocean','Southern Ocean'],c:1},
+{s:'A6',k:'mc',q:'Which is the largest continent?',a:'Asia',w:['Africa','North America','Europe'],c:1},
+{s:'A6',k:'mc',q:'Which is the smallest continent?',a:'Australia',w:['Europe','Antarctica','South America'],c:1},
+{s:'A6',k:'mc',q:'How many continents are there?',a:'7',w:['5','6','8'],c:1},
+{s:'A6',k:'mc',q:'How many oceans are there?',a:'5',w:['3','4','7'],c:1},
+{s:'A6',k:'tf',q:'Antarctica is the coldest continent.',a:true,c:1},
+{s:'A6',k:'tf',q:'Europe is the largest continent.',a:false,c:1},
+{s:'A6',k:'fill',q:'Name the largest ocean.',a:['Pacific','Pacific Ocean'],c:1},
+{s:'A6',k:'fill',q:'Name the largest continent.',a:['Asia'],c:1}
+];
+/* ===== Asia: Physical (Atlas p. A35) — general features; the checked boxes on p. A34 weren't in the scans ===== */
+const ASIA_T=[
+['A35','Himalayas','Highest mountain range in the world; home of Mount Everest'],
+['A35','Mount Everest','Highest mountain in the world'],
+['A35','Ural Mountains','Mountains that form part of the boundary between Europe and Asia'],
+['A35','Caucasus Mountains','Mountains between the Black Sea and the Caspian Sea'],
+['A35','Gobi Desert','Large desert in Mongolia and northern China'],
+['A35','Arabian Peninsula','Large peninsula in southwest Asia (Saudi Arabia)'],
+['A35','Plateau of Tibet','Highest plateau in the world; north of the Himalayas'],
+['A35','Yangtze River','Longest river in Asia (China)'],
+['A35','Huang He','Yellow River in China'],
+['A35','Ganges River','Holy river of India; flows into the Bay of Bengal'],
+['A35','Caspian Sea','World’s largest inland body of water'],
+['A35','Lake Baikal','World’s deepest freshwater lake (Siberia)'],
+['A35','Kamchatka Peninsula','Peninsula in eastern Russia with many volcanoes']
+];
+const ASIA_Q=[
+{s:'A35',k:'mc',q:'What is the highest mountain in the world?',a:'Mount Everest',w:['Mount Elbrus','Mount Olympus','Ismoil Somoni'],c:1},
+{s:'A35',k:'mc',q:'Mount Everest is in which mountain range?',a:'Himalayas',w:['Ural Mountains','Caucasus Mountains','Alps'],c:1},
+{s:'A35',k:'mc',q:'Which mountains form part of the boundary between Europe and Asia?',a:'Ural Mountains',w:['Himalayas','Alps','Andes'],c:1},
+{s:'A35',k:'mc',q:'Which large desert is in Mongolia and northern China?',a:'Gobi Desert',w:['Sahara Desert','Arabian Desert','Thar Desert'],c:1},
+{s:'A35',k:'mc',q:'What is the longest river in Asia?',a:'Yangtze River',w:['Volga River','Ganges River','Huang He'],c:1},
+{s:'A35',k:'mc',q:'What is the world’s largest inland body of water?',a:'Caspian Sea',w:['Lake Baikal','Aral Sea','Black Sea'],c:1},
+{s:'A35',k:'mc',q:'What is the world’s deepest freshwater lake?',a:'Lake Baikal',w:['Caspian Sea','Aral Sea','Lake Superior'],c:1},
+{s:'A35',k:'mc',q:'What is the highest plateau in the world?',a:'Plateau of Tibet',w:['Deccan Plateau','West Siberian Plain','Gobi Desert'],c:1},
+{s:'A35',k:'mc',q:'Which large peninsula is in southwest Asia?',a:'Arabian Peninsula',w:['Kamchatka Peninsula','Balkan Peninsula','Iberian Peninsula'],c:1},
+{s:'A35',k:'mc',q:'Which river in India flows into the Bay of Bengal?',a:'Ganges River',w:['Yangtze River','Volga River','Huang He'],c:1}
+];
+
+const T7=[['7.1','Russia','Largest country in the world'],
+['7.1','Eurasia','Combined landmass of Europe and Asia; world’s largest landmass'],
+['7.1','Mount Elbrus','Highest peak in both Russia and all of Europe (Caucasus Mountains)'],
+['7.1','Ural Mountains','Mountain range that forms part of the boundary between Europe and Asia'],
+['7.1','West Siberian Plain','One of the world’s largest regions of continuously level land'],
+['7.1','Volga River','Europe’s longest river; flows through western Russia into the Caspian Sea'],
+['7.1','Lake Baikal','World’s deepest freshwater lake'],
+['7.1','Caspian Sea','World’s largest inland body of water'],
+['7.1','Aral Sea','Saltwater lake shared by Uzbekistan and Kazakhstan; mostly dry because of USSR irrigation'],
+['7.1','double landlocked','Country with no ocean access that is surrounded by countries which also have no ocean access'],
+['7.1','tundra','Treeless area of frozen ground and limited vegetation'],
+['7.1','permafrost','“Eternal frost”; permanently frozen ground'],
+['7.1','hydropower','Power generated by moving water'],
+['7.1','Kamchatka Peninsula','Part of Russia’s Ring of Fire; has over twenty-five active volcanoes'],
+['7.1','Ismoil Somoni','Highest peak in the former USSR (Tajikistan)'],
+['7.2','Vladimir the Saint','Man who introduced the Russians to Eastern Orthodoxy (around A.D. 988)'],
+['7.2','Ivan III','First true national leader of a united Russia'],
+['7.2','Ivan IV','Russian leader who took the title of czar; Ivan the Terrible'],
+['7.2','czar','Means “emperor”'],
+['7.2','serfs','Class of people in Russia who were little more than slaves'],
+['7.2','Crimean War','War fought over Russia’s attempts to invade Ottoman territory (1853–1856)'],
+['7.2','Nicholas II','Last czar of Russia'],
+['7.2','Karl Marx','Man whose writings promoted Marxism'],
+['7.2','capitalism','Free enterprise; economic system that allows individuals to own businesses and make a living without government control'],
+['7.2','Marxism','Communism; theory of no classes, no government, no private property, and no religion'],
+['7.2','Vladimir Lenin','Leader of the Bolsheviks; leader of the first Communist state in history'],
+['7.2','Bolsheviks','Communist group led by Lenin; Russian word meaning “one of the majority”'],
+['7.2','propaganda','Information used to promote a particular point of view and influence public opinion'],
+['7.2','Joseph Stalin','Dictator of the Soviet Union after Lenin’s death; one of the most brutal rulers of all time'],
+['7.2','Great Purge','Period of Stalin’s rule where he exiled, imprisoned, and executed millions of people'],
+['7.2','collectivism','System in which individuals must give up the control of all property to the government'],
+['7.2','Nikita Khrushchev','Soviet leader who supported the construction of the Berlin Wall'],['7.3','Mikhail Gorbachev','Soviet leader who created perestroika and glasnost; last leader of the Soviet Union'],
+['7.3','perestroika','Means “restructuring”; plan to restructure the Soviet Union’s business and economy'],
+['7.3','glasnost','Means “openness”; plan to have openness in political activities of the Soviet government'],
+['7.3','Boris Yeltsin','First president of Russia'],
+['7.3','Commonwealth of Independent States','Organization of twelve former Soviet republics'],
+['7.3','1991','Fall of the Soviet Union'],
+['7.3','atheism','Official Communist position on religion: there is no God'],
+['7.3','Brother Andrew','Netherlander who smuggled Bibles into Eastern Europe and the Soviet Union in a blue Volkswagen Beetle'],
+['7.4','Moscow','Capital and largest city of Russia'],
+['7.4','Bosporus and Dardanelles','Two narrow straits that are controlled by Turkey'],
+['7.4','caviar','Salted fish eggs'],
+['7.4','Vladimir Putin','President of Russia from 2000–2008; returned to the presidency in 2012'],
+['7.4','KGB','Soviet agency that was in charge of national security and spying'],
+['7.4','Siberia','Extreme northern part of eastern Russia; “sleeping land”'],
+['7.4','Yakutsk','World’s coldest city'],
+['7.4','Trans-Siberian Railway','World’s longest railway'],
+['7.5','gulag','Forced labor camp created by Stalin to punish those who spoke against his rule'],
+['7.5','Revolt of 1916','Revolt in Central Asia after Czar Nicholas II required all non-Russian men to register to fight for Russia in World War I'],
+['7.5','Karakum Desert','Desert that covers about 70 percent of Turkmenistan'],
+['7.5','Pamir Mountains','Mountain range mainly in Tajikistan; locals call it “The Roof of the World”'],
+['7.5','Kazakhstan','World’s largest landlocked country; capital is Astana'],
+['7.5','Uzbekistan','“Land of the Free”; double landlocked; capital is Tashkent'],
+['7.5','Kyrgyzstan','“Switzerland of Central Asia”; capital is Bishkek'],
+['7.5','Turkmenistan','Southernmost country in Central Asia; capital is Ashgabat'],
+['7.5','Tajikistan','Smallest former Soviet republic in Central Asia; capital is Dushanbe']];
+const Q7=[/* 7.1 */
+M('7.1','What is the largest country in the world?','Russia',['Kazakhstan','China','Canada']),
+M('7.1','What is the world’s largest landmass, made of Europe and Asia combined?','Eurasia',['Africa','Antarctica','Oceania']),
+M('7.1','What is the highest peak in both Russia and all of Europe?','Mount Elbrus',['Mount Everest','Ismoil Somoni','Mount Pinatubo']),
+M('7.1','Which mountains form part of the boundary between Europe and Asia?','Ural Mountains',['Caucasus Mountains','Altai Mountains','Alps']),
+M('7.1','Which is one of the world’s largest regions of continuously level land?','West Siberian Plain',['Ural Plain','Caspian Plain','Gobi Plain']),
+M('7.1','What is Europe’s longest river?','Volga River',['Amu Darya','Syr Darya','Yangtze River']),
+M('7.1','Which is the world’s deepest freshwater lake?','Lake Baikal',['Caspian Sea','Aral Sea','Lake Elbrus']),
+M('7.1','Which is the world’s largest inland body of water?','Caspian Sea',['Lake Baikal','Aral Sea','Volga River']),
+M('7.1','Which two countries share the Aral Sea?','Uzbekistan and Kazakhstan',['Russia and Kazakhstan','Tajikistan and Kyrgyzstan','Turkmenistan and Russia']),
+M('7.1','Which Central Asian country is double landlocked?','Uzbekistan',['Kazakhstan','Russia','Turkmenistan']),
+M('7.1','Which Russian peninsula has over twenty-five active volcanoes?','Kamchatka Peninsula',['Crimean Peninsula','Sinai Peninsula','Korean Peninsula']),
+M('7.1','About what percent of Russia’s land area lies within Asia?','75 percent',['25 percent','50 percent','90 percent']),
+M('7.1','Turkmenistan is covered by deserts and gets about how many inches of rain per year?','6 inches',['30 inches','60 inches','100 inches']),
+M('7.1','Which Central Asian country has impressive oil and natural gas deposits?','Kazakhstan',['Kyrgyzstan','Tajikistan','Uzbekistan']),
+M('7.1','Which of these are rare resources found in Kyrgyzstan, Tajikistan, Kazakhstan, and Uzbekistan?','Gold, uranium, and mercury',['Silk, tea, and jade','Rice, cotton, and corn','Diamonds, salt, and iron']),
+M('7.1','In what year did the USSR collapse?','1991',['1917','1922','1989']),
+M('7.1','Russia is home to almost how many different people groups?','200',['20','50','1,000']),
+M('7.1','Which Central Asian country is Ismoil Somoni, the highest peak in the former USSR, located in?','Tajikistan',['Kazakhstan','Turkmenistan','Russia']),
+F('7.1','Lake Baikal holds over 20 percent of Earth’s fresh water.',true),
+F('7.1','The Caspian Sea is called a sea because of its size and salt content, even though it is surrounded by land.',true),
+F('7.1','The Aral Sea is still the fourth largest lake in the world.',false),
+F('7.1','The Ural Mountains run east to west.',false),
+F('7.1','The Volga River flows into the Caspian Sea.',true),
+F('7.1','Mount Elbrus is in the Caucasus Mountains.',true),
+F('7.1','About 75 percent of Russia’s population lives in the Asian part of the country.',false),
+F('7.1','Tundra is a treeless area of frozen ground and limited vegetation.',true),
+F('7.1','The USSR had fifteen countries.',true),
+B('7.1','___ is the largest country in the world.','Russia'),
+B('7.1','Permafrost means permanently frozen ___.','ground'),
+B('7.1','Power generated by moving water is called ___.','hydropower'),
+B('7.1','A treeless area of frozen ground is called ___.','tundra'),
+B('7.1','Lake ___ is the world’s deepest freshwater lake.','Baikal'),
+B('7.1','A country with no ocean access, surrounded by countries with no ocean access, is double ___.','landlocked'),
+/* 7.2 */
+M('7.2','Who introduced the Russians to a form of Christianity called Eastern Orthodoxy?','Vladimir the Saint',['Vladimir Lenin','Ivan III','Joseph Stalin']),
+M('7.2','Who was the first true national leader of a united Russia?','Ivan III',['Ivan IV','Nicholas II','Vladimir the Saint']),
+M('7.2','Which Russian leader took the title of czar and was known as the Terrible?','Ivan IV',['Ivan III','Nicholas II','Joseph Stalin']),
+M('7.2','The word czar means:','Emperor',['King','President','Saint']),
+M('7.2','What was the class of people in Russia who were little more than slaves?','Serfs',['Czars','Bolsheviks','Mongols']),
+M('7.2','What war was caused by Russia’s invasion of Ottoman territory?','Crimean War',['Great Purge','World War I','Berlin War']),
+M('7.2','Who was the last czar of Russia?','Nicholas II',['Ivan IV','Lenin','Khrushchev']),
+M('7.2','Whose writings promoted Marxism?','Karl Marx',['Ivan IV','Vladimir Lenin','Joseph Stalin']),
+M('7.2','What do we call the economic system that allows individuals to own businesses without government control?','Capitalism',['Communism','Collectivism','Marxism']),
+M('7.2','Who was the leader of the Bolsheviks and the first Communist state in history?','Vladimir Lenin',['Joseph Stalin','Karl Marx','Nikita Khrushchev']),
+M('7.2','The Russian word Bolsheviks means:','One of the majority',['Free people','Land of the Rus','Eternal frost']),
+M('7.2','Information used to promote a particular point of view is called:','Propaganda',['Collectivism','Capitalism','Perestroika']),
+M('7.2','Who became dictator of the Soviet Union after Lenin’s death in 1924?','Joseph Stalin',['Nikita Khrushchev','Karl Marx','Nicholas II']),
+M('7.2','What was the period where Stalin exiled, imprisoned, and murdered millions of people?','Great Purge',['Crimean War','Berlin Wall','Propaganda Era']),
+M('7.2','What is the system in which individuals must give up control of all property to the government?','Collectivism',['Capitalism','Hydropower','Serfdom']),
+M('7.2','Which Soviet leader supported the construction of the Berlin Wall?','Nikita Khrushchev',['Joseph Stalin','Vladimir Lenin','Ivan III']),
+M('7.2','In what year was the Union of Soviet Socialist Republics formed?','1922',['1917','1924','1991']),
+M('7.2','Russia sold Alaska to the United States in 1867 for how much?','$7.2 million',['$72 million','$7,200','$720 million']),
+M('7.2','Who explored the land east of Russia in the 1720s, and has the Bering Strait named for him?','Vitus Bering',['Ivan IV','Marco Polo','Nicholas II']),
+M('7.2','Around 1240, which group conquered Russia and controlled it for nearly 250 years?','Mongols',['Vikings','Ottomans','Bolsheviks']),
+M('7.2','Which writer was exiled to Kazakhstan for criticizing Joseph Stalin in a letter?','Alexander Solzhenitsyn',['Tolstoy','Chekhov','Dostoyevsky']),
+F('7.2','Karl Marx opposed capitalism.',true),
+F('7.2','Karl Marx believed there should be no classes, no government, no private property, and no religion.',true),
+F('7.2','Lenin gave the Russian people freedom of speech, press, and religion.',false),
+F('7.2','Stalin ordered small private farms to band together into collective farms controlled by the government.',true),
+F('7.2','Nicholas II was the first czar of Russia.',false),
+F('7.2','The Russian army was well prepared to fight in World War I.',false),
+F('7.2','In 1917, the Russian people overthrew the government of Czar Nicholas II.',true),
+F('7.2','Russia won the Crimean War.',false),
+F('7.2','The Berlin Wall separated Communist-controlled East Berlin from free West Berlin.',true),
+F('7.2','The Viking tribe called the Rus gave Russia its name.',true),
+B('7.2','Ivan ___ was the first true national leader of a united Russia.',['III','3']),
+B('7.2','The Crimean War was fought from 1853 to ___.','1856'),
+B('7.2','Marxism is also called ___.','Communism'),
+B('7.2','Lenin led a Communist group called the ___.','Bolsheviks'),
+B('7.2','The Berlin Wall was built in the year ___.','1961'),
+B('7.2','Vladimir the Saint introduced the Russians to Eastern ___.','Orthodoxy'),/* 7.3 */
+M('7.3','The Russian word perestroika means:','Restructuring',['Openness','Freedom','Revolution']),
+M('7.3','The Russian word glasnost means:','Openness',['Restructuring','Freedom','Revolution']),
+M('7.3','Who was the last leader of the Soviet Union?','Mikhail Gorbachev',['Boris Yeltsin','Vladimir Putin','Nikita Khrushchev']),
+M('7.3','Who was the first president of Russia?','Boris Yeltsin',['Mikhail Gorbachev','Vladimir Putin','Vladimir Lenin']),
+M('7.3','What was the organization of twelve former Soviet republics called?','Commonwealth of Independent States',['Union of Soviet Socialist Republics','Russian Federation','Eastern Orthodox Union']),
+M('7.3','In what year did the Soviet Union fall?','1991',['1989','1990','2000']),
+M('7.3','In what year was Gorbachev elected president of the Soviet Union?','1990',['1989','1991','2000']),
+M('7.3','Which event happened FIRST?','The Soviet army and air force begin to question Communism (1989)',['Gorbachev is elected president of the Soviet Union','Yeltsin becomes the first president of Russia','The Soviet Union ceases to exist']),
+M('7.3','Which event happened LAST?','The Soviet Union ceases to exist',['Yeltsin becomes the first president of Russia','Gorbachev is elected president of the Soviet Union','The Soviet army and air force begin to question Communism']),
+M('7.3','What replaced the Communist flag of the Soviet Union on December 25, 1991?','The red, blue, and white flag of the Russian Federation',['A plain red flag','A black and gold flag','A green and white flag']),
+M('7.3','What was the official Communist position on religion?','Atheism: there is no God',['Eastern Orthodoxy','Islam','Buddhism']),
+M('7.3','Gorbachev’s plan to strengthen the economy allowed limited what?','Capitalism',['Atheism','Collectivism','Propaganda']),
+M('7.3','Brother Andrew, who smuggled Bibles into the Soviet Union, was from which country?','The Netherlands',['Germany','Russia','England']),
+M('7.3','What did Brother Andrew smuggle into Eastern Europe and the Soviet Union?','Bibles and Christian books',['Food and medicine','Weapons','Money']),
+M('7.3','What did Brother Andrew drive across the borders of Communist countries?','A blue Volkswagen Beetle',['A red truck','A black van','A white bus']),
+F('7.3','Under Communism, people in the Soviet Union were told where to work and where to live.',true),
+F('7.3','Most Soviet children were required to go to government nurseries and kindergartens.',true),
+F('7.3','The Communist government controlled all education, sports, music, writing, and art.',true),
+F('7.3','Meat was cheap and always available in Soviet stores.',false),
+F('7.3','Soviet citizens could move from one apartment to another without the government’s permission.',false),
+F('7.3','A group of Communist leaders had Gorbachev arrested, but their plan to take over the Soviet Union failed.',true),
+F('7.3','Yeltsin began democratic reforms and changed Russia’s economy to a free-market system.',true),
+F('7.3','Communists encouraged religious freedom in the Soviet Union.',false),
+F('7.3','Brother Andrew was never harmed during the many years he supplied Bibles to Christians.',true),
+B('7.3','Perestroika means “___.”','restructuring'),
+B('7.3','Glasnost means “___.”','openness'),
+B('7.3','Mikhail ___ was the last leader of the Soviet Union.','Gorbachev'),
+B('7.3','Boris ___ was the first president of Russia.','Yeltsin'),
+B('7.3','The Commonwealth of ___ States was an organization of twelve former Soviet republics.','Independent'),
+B('7.3','The Soviet Union ceased to exist in December of ___.','1991'),
+/* 7.4 */
+M('7.4','What is the capital and largest city of Russia?','Moscow',['Yakutsk','Vladivostok','Kiev']),
+M('7.4','Most people in Russia are descendants of a group known as the:','Slavs',['Mongols','Turks','Persians']),
+M('7.4','Which two narrow straits are controlled by Turkey?','Bosporus and Dardanelles',['Bering and Magellan','Gibraltar and Hormuz','Volga and Caspian']),
+M('7.4','Why does Russia have fewer ports than other countries with a similar amount of coastline?','Much of its coastal waters remain frozen during the year',['It has no coast','Its mountains block the sea','Turkey owns its ports']),
+M('7.4','What is caviar?','Salted fish eggs',['Smoked fish','Fish soup','Salted fish bones']),
+M('7.4','Fish from which sea provide the famous Russian dish black caviar?','Caspian Sea',['Black Sea','Aral Sea','Baltic Sea']),
+M('7.4','Vladimir Putin was president of Russia from 2000 to:','2008',['1999','2012','2014']),
+M('7.4','What was the KGB?','Soviet agency in charge of national security and spying',['Soviet army','Russian railway company','Soviet newspaper']),
+M('7.4','Where did Putin’s political career begin?','As a member of the KGB',['As a Bolshevik','As a farmer','As a czar']),
+M('7.4','In what year did Putin send his military to occupy the Crimean region of Ukraine?','2014',['1992','2000','2008']),
+M('7.4','The name Siberia comes from a native phrase meaning:','Sleeping land',['Frozen land','Land of the Rus','Land of the Free']),
+M('7.4','Which city in Siberia is the world’s coldest city?','Yakutsk',['Moscow','Vladivostok','Tashkent']),
+M('7.4','What is the world’s longest railway?','Trans-Siberian Railway',['Great Silk Road','Moscow Express','Volga Railway']),
+M('7.4','About how long is the Trans-Siberian Railway?','5,771 miles',['771 miles','2,000 miles','15,771 miles']),
+M('7.4','The Trans-Siberian Railway begins in Moscow and ends in which town?','Vladivostok',['Yakutsk','Beijing','Tashkent']),
+M('7.4','How long does the complete Trans-Siberian trip take?','About six days',['About one day','About two weeks','About one month']),
+M('7.4','What was the icebreaker ferry that carried the train across Lake Baikal called?','SS Baikal',['SS Siberia','SS Volga','SS Moscow']),
+M('7.4','The U.S. Central Intelligence Agency (CIA) was established in 1947 by which president?','Harry Truman',['Dwight Eisenhower','Franklin Roosevelt','John Kennedy']),
+F('7.4','Over 75 percent of the people in Russia live in cities and towns.',true),
+F('7.4','Forests cover about one-half of Russia’s land.',true),
+F('7.4','Russia has more ports than other countries with a similar amount of coastline.',false),
+F('7.4','Under Putin, freedom of religion and freedom of speech are nearly nonexistent.',true),
+F('7.4','The KGB was dissolved when the Soviet Union ceased to exist.',true),
+F('7.4','Siberian rivers are frozen for about nine months of each year.',true),
+F('7.4','Siberia is known for the Siberian husky and the Siberian tiger.',true),
+F('7.4','The CIA functions as a law enforcer.',false),
+F('7.4','In 1933, the temperature in Siberia dropped to –90°F.',true),
+B('7.4','The capital and largest city of Russia is ___.','Moscow'),
+B('7.4','Salted fish eggs are called ___.','caviar'),
+B('7.4','Vladimir ___ was president of Russia from 2000 to 2008 and again from 2012.','Putin'),
+B('7.4','The world’s coldest city is ___.','Yakutsk'),
+B('7.4','The name Siberia means “___ land.”','sleeping'),
+B('7.4','The Trans-Siberian Railway is the world’s longest ___.','railway'),
+/* 7.5 */
+M('7.5','What is the primary religion in the five former Soviet republics of Central Asia?','Islam',['Buddhism','Eastern Orthodoxy','Hinduism']),
+M('7.5','Who introduced Islam to the area of the five former Soviet republics?','Arab invaders',['Russian czars','Mongols','Vikings']),
+M('7.5','What was the forced labor camp created by Stalin to punish those who spoke against his rule?','Gulag',['Kremlin','Bolshevik','Purge']),
+M('7.5','What caused the Revolt of 1916?','Czar Nicholas II required all non-Russian men to register to fight in World War I',['Stalin created the gulags','The Soviet Union collapsed','Lenin took over the government']),
+M('7.5','The Karakum Desert covers about 70 percent of which country?','Turkmenistan',['Kazakhstan','Uzbekistan','Tajikistan']),
+M('7.5','The Pamir Mountains, called “The Roof of the World,” are located mainly in which country?','Tajikistan',['Kyrgyzstan','Kazakhstan','Turkmenistan']),
+M('7.5','Which country is the world’s largest landlocked country?','Kazakhstan',['Uzbekistan','Tajikistan','Mongolia']),
+M('7.5','What is the capital of Kazakhstan?','Astana',['Tashkent','Bishkek','Ashgabat']),
+M('7.5','The country name Uzbekistan means:','Land of the Free',['Land of the Rising Sun','Roof of the World','Land of the Rus']),
+M('7.5','After Russia, which is the most heavily populated Central Asian country?','Uzbekistan',['Kazakhstan','Kyrgyzstan','Tajikistan']),
+M('7.5','What is the capital of Uzbekistan?','Tashkent',['Astana','Dushanbe','Bishkek']),
+M('7.5','Which country is nicknamed the “Switzerland of Central Asia” because of its many mountain ranges?','Kyrgyzstan',['Tajikistan','Uzbekistan','Turkmenistan']),
+M('7.5','What is the capital of Kyrgyzstan?','Bishkek',['Ashgabat','Dushanbe','Tashkent']),
+M('7.5','Which people lost up to 40 percent of their population in the Revolt of 1916?','Kyrgyz people',['Kazakh people','Uzbek people','Tajik people']),
+M('7.5','Which country is the southernmost country in Central Asia?','Turkmenistan',['Kazakhstan','Kyrgyzstan','Uzbekistan']),
+M('7.5','What is the capital of Turkmenistan?','Ashgabat',['Dushanbe','Bishkek','Astana']),
+M('7.5','Which is the smallest former Soviet republic in Central Asia?','Tajikistan',['Kyrgyzstan','Turkmenistan','Uzbekistan']),
+M('7.5','The capital of Tajikistan, Dushanbe, is a Tajik word meaning:','Monday',['Mountain','Market','Friday']),
+M('7.5','Lake Iskanderkul in Tajikistan was named after which early conqueror?','Alexander the Great',['Genghis Khan','Darius I','Stalin']),
+M('7.5','The Tajik language is closely related to which language?','Farsi',['Russian','Arabic','Chinese']),
+M('7.5','Kyrgyzstan’s primary export is metal ores, especially:','Gold',['Cotton','Oil','Uranium']),
+M('7.5','The ancient Kyrgyz raids on China’s borders led to the construction of the:','Great Wall of China',['Trans-Siberian Railway','Berlin Wall','Grand Canal']),
+M('7.5','Which Central Asian country is a world producer of cotton and also exports gold, oil, gas, and uranium?','Uzbekistan',['Kyrgyzstan','Tajikistan','Turkmenistan']),
+F('7.5','Islam is the primary religion in all five former Soviet republics of Central Asia.',true),
+F('7.5','Gulags were forced labor camps created by Stalin.',true),
+F('7.5','Tajikistan is the world’s largest landlocked country.',false),
+F('7.5','The Karakum Desert covers about 70 percent of Kazakhstan.',false),
+F('7.5','Uzbekistan is one of only two double landlocked countries in the world.',true),
+F('7.5','After the USSR dissolved, all media in Turkmenistan became controlled by the government.',true),
+F('7.5','Kyrgyzstan has more than eighty-five mountain ranges.',true),
+F('7.5','Alexander the Great and Genghis Khan once occupied the land of Uzbekistan.',true),
+F('7.5','Most Kazakhs happily gave ownership of their herds to Stalin.',false),
+B('7.5','The primary religion in the five former Soviet republics is ___.','Islam'),
+B('7.5','A Russian forced labor camp was called a ___.','gulag'),
+B('7.5','The name Uzbekistan means “Land of the ___.”','Free'),
+B('7.5','Kyrgyzstan is nicknamed the “___ of Central Asia.”','Switzerland'),
+B('7.5','The Revolt of ___ happened after Czar Nicholas II ordered non-Russian men to register for military service.','1916'),
+B('7.5','The ___ Desert covers about 70 percent of Turkmenistan.','Karakum'),
+B('7.5','The ___ Mountains are locally called “The Roof of the World.”','Pamir'),
+B('7.5','The capital of Tajikistan is ___.','Dushanbe'),
+B('7.5','The capital of Turkmenistan is ___.','Ashgabat')];
+const T=[...T7,...GEO_T,...ASIA_T,...US_T];
+const Q=[...Q7,...GEO_Q,...ASIA_Q,...US_Q];
+const SECS=['All','7.1','7.2','7.3','7.4','7.5','A6','A35','US'];
+const SEC_LABEL={A6:'Geography A6',A35:'Asia Physical A35',US:'States & Capitals'};
+const EXTRA=['A6','A35','US'];const TEST_N=35,TEST_EXTRA=10;
+/* ===== App (expects T, Q, SECS, SEC_LABEL, TEST_N) ===== */
+let mode='fc',sec='All',st={};
+const secOf=x=>Array.isArray(x)?x[0]:x.s;
+const pool=a=>sec==='All'?a:a.filter(x=>secOf(x)===sec);
+const label=s=>SEC_LABEL[s]||s;
+
+function head(){
+ $('#tabs').innerHTML=[['fc','Flashcards'],['qz','Quiz'],['mt','Matching'],['ts','Practice Test']].map(([k,n])=>`<button class="${mode===k?'on':''}" data-m="${k}">${n}</button>`).join('');
+ $('#chips').innerHTML=SECS.map(s=>`<button class="${sec===s?'on':''}" data-s="${s}">${s==='All'?'All sections':label(s)}</button>`).join('');
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.m){mode=b.dataset.m;start()}
+ else if(b.dataset.s){sec=b.dataset.s;start()}
+});
+function start(){head();({fc:fcInit,qz:qzInit,mt:mtInit,ts:tsInit})[mode]()}
+
+/* Flashcards */
+function fcInit(){st={d:shuf(pool(T)),i:0,f:false,k:0};fcDraw()}
+function fcDraw(){
+ const c=st.d[st.i];
+ $('#app').innerHTML=`<div class="meta"><span>Card ${st.i+1} of ${st.d.length}</span><span>Know it: ${st.k}</span></div>
+ <div class="bar"><i style="width:${(st.i)/st.d.length*100}%"></i></div>
+ <div class="card fc" id="fc" tabindex="0" role="button"><div>${st.f?esc(c[2]):'<b>'+esc(c[1])+'</b>'}<small>${st.f?label(c[0]):'Tap to flip'}</small></div></div>
+ <div class="nav"><button id="pv">Back</button><button id="kn">I know it</button><button class="go" id="nx">Next</button></div>`;
+ const flip=()=>{st.f=!st.f;fcDraw()};
+ $('#fc').onclick=flip;$('#fc').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
+ $('#pv').onclick=()=>{if(st.i>0){st.i--;st.f=false;fcDraw()}};
+ const nx=()=>{st.f=false;if(st.i<st.d.length-1){st.i++;fcDraw()}else{$('#app').innerHTML=`<div class="card" style="text-align:center"><div class="big">${st.k}/${st.d.length}</div><p>cards you knew</p><button class="go" onclick="fcInit()">Shuffle again</button></div>`}};
+ $('#nx').onclick=nx;$('#kn').onclick=()=>{st.k++;nx()};
+}
+
+/* Quiz + Test */
+function qzInit(){st={q:shuf(pool(Q)),i:0,s:0,done:false,wrong:[],title:'Quiz'};qzDraw()}
+function tsInit(){
+ let p=pool(Q);
+ if(sec==='All'){ // balance: mostly chapter questions + some states & geography
+  const ch=shuf(p.filter(x=>!EXTRA.includes(x.s))), ex=shuf(p.filter(x=>EXTRA.includes(x.s)));
+  p=[...ch.slice(0,TEST_N-TEST_EXTRA),...ex.slice(0,TEST_EXTRA)];
+ } else p=shuf(p).slice(0,TEST_N);
+ st={q:shuf(p),i:0,s:0,done:false,wrong:[],title:'Practice Test'};qzDraw();
+}
+function qzDraw(){
+ if(st.i>=st.q.length)return qzEnd();
+ const q=st.q[st.i];st.done=false;
+ let body='';
+ if(q.k==='mc'){st.o=shuf([q.a,...q.w]);body=st.o.map((o,n)=>`<button class="o" data-n="${n}">${esc(o)}</button>`).join('')}
+ else if(q.k==='tf')body=`<button class="o" data-n="1">True</button><button class="o" data-n="0">False</button>`;
+ else body=`<input type="text" id="fi" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"><div class="nav"><button class="go" id="ck">Check</button></div>`;
+ $('#app').innerHTML=`<div class="meta"><span>${st.title} · ${st.i+1} of ${st.q.length} · ${esc(label(q.s))}</span><span>Score: ${st.s}</span></div>
+ <div class="bar"><i style="width:${st.i/st.q.length*100}%"></i></div>
+ <div class="card"><div class="q">${esc(q.q)}</div>${body}<div id="fb"></div><div class="nav"><span></span><button class="go" id="nx" style="display:none">${st.i===st.q.length-1?'See results':'Next'}</button></div></div>`;
+ $('#nx').onclick=()=>{st.i++;qzDraw()};
+ if(q.k==='fill'){const go=()=>{if(st.done)return;fin(q,norm($('#fi').value),$('#fi').value.trim()!=='')};$('#ck').onclick=go;$('#fi').onkeydown=e=>{if(e.key==='Enter')go()};$('#fi').focus()}
+ else document.querySelectorAll('.o').forEach(b=>b.onclick=()=>{if(st.done)return;const n=+b.dataset.n;
+  const ok=q.k==='mc'?st.o[n]===q.a:(n===1)===q.a;
+  document.querySelectorAll('.o').forEach((x,m)=>{const isC=q.k==='mc'?st.o[m]===q.a:(m===1)===q.a;if(isC)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+  fin(q,null,true,ok)});
+}
+function fin(q,val,has,okIn){
+ if(q.k==='fill'&&!has)return;
+ st.done=true;
+ const ok=q.k==='fill'?q.a.some(a=>norm(a)===val):okIn;
+ const ans=q.k==='tf'?(q.a?'True':'False'):q.k==='mc'?q.a:q.a[0];
+ if(ok)st.s++;else st.wrong.push(q);
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'Correct!':'Not quite. Answer: <b>'+esc(ans)+'</b>'}</div>${q.c?'<div class="fb" style="background:#fff6dc">This one isn’t from the scanned pages. Double-check with the book.</div>':''}`;
+ if(q.k==='fill'){$('#fi').disabled=true;$('#ck').style.display='none'}
+ $('#nx').style.display='';$('#nx').focus();
+}
+function qzEnd(){
+ const p=Math.round(st.s/st.q.length*100);
+ $('#app').innerHTML=`<div class="card" style="text-align:center"><div class="big">${st.s}/${st.q.length}</div><p>${p}%${p>=90?' Amazing!':p>=70?' Nice work!':' Keep practicing, you’ll get it!'}</p>
+ <button class="go" onclick="${st.title==='Practice Test'?'tsInit()':'qzInit()'}">Try again</button>
+ ${st.wrong.length?`<button onclick="redo()">Redo ${st.wrong.length} missed</button> <button onclick="rev()">Review</button>`:''}</div><div id="rv"></div>`;
+ if(p>=90)confetti();
+}
+function redo(){st={q:shuf(st.wrong),i:0,s:0,done:false,wrong:[],title:'Missed'};qzDraw()}
+function rev(){
+ $('#rv').innerHTML=st.wrong.map(q=>`<div class="card"><div class="q" style="font-size:16px">${esc(q.q)}</div><div class="fb ok">${esc(q.k==='tf'?(q.a?'True':'False'):q.k==='mc'?q.a:q.a[0])}</div></div>`).join('');
+}
+function confetti(){
+ const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;pointer-events:none;width:100%;height:100%';
+ c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext('2d');
+ const ps=Array.from({length:120},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height/2,v:2+Math.random()*4,r:4+Math.random()*5,c:['#f4a300','#2a9d8f','#d6455d','#14324a'][Math.random()*4|0]}));
+ let f=0;(function t(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.v;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r)});if(++f<150)requestAnimationFrame(t);else c.remove()})();
+}
+
+/* Matching */
+function mtInit(){
+ const set=shuf(pool(T)).slice(0,8).map(x=>({0:x[0],1:x[1],2:x[2]}));
+ st={set,t:shuf(set),d:shuf(set),a:null,n:0,tries:0};mtDraw();
+}
+function mtDraw(){
+ $('#app').innerHTML=`<div class="meta"><span>Matched ${st.n} of ${st.set.length}</span><span>Misses: ${st.tries}</span></div>
+ <div class="bar"><i style="width:${st.n/st.set.length*100}%"></i></div>
+ <div class="card"><p style="margin-top:0">Tap a term, then tap its meaning.</p><div class="mg">
+ <div>${st.t.map((x,i)=>`<button style="width:100%;margin-bottom:8px" data-t="${i}" class="${x.done?'done':''}">${esc(x[1])}</button>`).join('')}</div>
+ <div>${st.d.map((x,i)=>`<button style="width:100%;margin-bottom:8px" data-d="${i}" class="${x.done?'done':''}">${esc(x[2])}</button>`).join('')}</div></div>
+ ${st.n===st.set.length?`<p style="text-align:center"><b>All matched!</b></p><button class="go" onclick="mtInit()">New set</button>`:''}</div>`;
+ if(st.a!==null)document.querySelector(`[data-t="${st.a}"]`).classList.add('sel');
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(st.t[b.dataset.t].done)return;st.a=+b.dataset.t;mtDraw()});
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{
+  if(st.a===null||st.d[b.dataset.d].done)return;
+  const t=st.t[st.a],d=st.d[b.dataset.d];
+  if(t===d){t.done=true;st.n++;st.a=null;mtDraw()}
+  else{st.tries++;st.a=null;mtDraw();const nb=document.querySelector(`[data-d="${b.dataset.d}"]`);nb.classList.add('bad');setTimeout(()=>nb&&nb.classList.remove('bad'),600)}
+ });
+}
+start();
+
+</script></body></html>
