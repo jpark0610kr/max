@@ -17,8 +17,11 @@ header::after{content:"🎭";position:absolute;right:16px;top:12px;font-size:44p
 .pill{background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:15px;box-shadow:0 3px 0 #e8dcc4}
 .pill.fire{color:#e8590c}.pill.star{color:#d49b00}.pill.lvl{color:#5f3dc4}
 .pill button{all:unset;cursor:pointer}
-nav{max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px 14px 2px}
-nav button{border:none;background:#fff;color:#2b2350;font-weight:800;padding:10px 14px;border-radius:16px;cursor:pointer;font-size:15px;font-family:inherit;box-shadow:0 4px 0 #e8dcc4}
+nav{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:8px;padding:12px 14px 2px}
+nav button span{display:block;font-size:24px;margin-bottom:2px}
+#subchips{max-width:720px;margin:0 auto;padding:4px 14px 0}
+#subchips:empty{display:none}
+nav button{border:none;background:#fff;color:#2b2350;font-weight:800;padding:10px 4px;border-radius:16px;cursor:pointer;font-size:15px;font-family:inherit;box-shadow:0 4px 0 #e8dcc4}
 nav button.active{background:#ffd43b;box-shadow:0 4px 0 #d4a800;transform:translateY(-2px)}
 main{max-width:720px;margin:0 auto;padding:6px 14px 60px}
 .card{background:#fff;border-radius:22px;padding:20px;margin-top:12px;box-shadow:0 6px 0 #e8dcc4;border-top:8px solid #1c7ed6}
@@ -101,6 +104,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:99}
   <p>Vrai ou Faux · Choisis le bon mot · Mets en ordre · Les contraires</p>
 </header>
 <nav id="nav"></nav>
+<div id="subchips"></div>
 <main id="app"></main>
 <script>
 // ===== HELPERS =====
@@ -226,7 +230,7 @@ const CHARS = [
 // ===== NAV =====
 const MODES = [["home", "🏠 Story"], ["vf", "✅ Vrai ou Faux"], ["cbm", "🔤 Choisis le bon mot"], ["order", "🧩 Mets en ordre"], ["contr", "↔️ Les contraires"]];
 let mode = "home";
-function renderNav() { $("#nav").innerHTML = MODES.map(([k, l]) => `<button class="${k === mode ? "active" : ""}" onclick="go('${k}')">${l}</button>`).join(""); }
+function renderNav() { $("#nav").innerHTML = MODES.map(([k, l]) => { const i = l.indexOf(" "); return `<button class="${k === mode ? "active" : ""}" onclick="go('${k}')"><span>${l.slice(0, i)}</span>${l.slice(i + 1)}</button>`; }).join(""); }
 function go(m) { mode = m; renderNav(); ({ home, vf: startVF, cbm: startCBM, order: startOrder, contr: startContr })[m](); window.scrollTo(0, 0); }
 
 function home() {
