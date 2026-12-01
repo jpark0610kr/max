@@ -591,19 +591,22 @@ function mtDraw(){
 function dgInit(){st={d:0,rev:false,marks:{}};dgDraw()}
 function dgDraw(){
  const D=DG[st.d];
- const rows=D.parts.map((p,i)=>p===null?'':`<div style="display:flex;align-items:center;gap:8px;margin:8px 0">
+ const rows=D.parts.map((p,i)=>p===null?'':(st.rev?`<div style="display:flex;align-items:center;gap:8px;margin:10px 0;padding:8px 10px;border-radius:14px;background:${st.marks[i]===1?'#ebfbee':st.marks[i]===0?'#fff5f5':'#faf8ff'}">
    <span class="tag" style="min-width:34px;text-align:center">${i+1}</span>
-   <input type="text" id="dg${i}" placeholder="Write the part…" autocomplete="off" style="flex:1;padding:10px;font-size:18px" ${st.rev?'disabled':''} value="${esc((st.vals||{})[i]||'')}">
-   ${st.rev?`<span style="min-width:120px;font-weight:800;color:#2f9e44">${esc(p)}</span>
-   <button class="btn" data-mk="${i}:1" style="padding:6px 10px;${st.marks[i]===1?'background:#d3f9d8':''}">⭕</button><button class="btn" data-mk="${i}:0" style="padding:6px 10px;${st.marks[i]===0?'background:#ffe3e3':''}">❌</button>`:''}</div>`).join('');
+   <div style="flex:1;min-width:0"><div class="best">You wrote: ${esc((st.vals||{})[i]||'—')}</div><div style="font-weight:800;color:#2f9e44;font-size:19px">${esc(p)}</div></div>
+   <button class="btn" data-mk="${i}:1" style="padding:6px 10px;${st.marks[i]===1?'background:#d3f9d8':''}">⭕</button><button class="btn" data-mk="${i}:0" style="padding:6px 10px;${st.marks[i]===0?'background:#ffe3e3':''}">❌</button></div>`
+  :`<div style="display:flex;align-items:center;gap:8px;margin:8px 0">
+   <span class="tag" style="min-width:34px;text-align:center">${i+1}</span>
+   <input type="text" id="dg${i}" placeholder="Write the part…" autocomplete="off" autocapitalize="off" style="flex:1;padding:10px;font-size:18px" value="${esc((st.vals||{})[i]||'')}"></div>`)).join('');
  const nParts=D.parts.filter(p=>p!==null).length+(D.q?1:0);
  const done=Object.keys(st.marks).length, score=Object.values(st.marks).filter(v=>v===1).length;
  $('#app').innerHTML=`<div class="chips">${DG.map((d,i)=>`<button class="${i===st.d?'on':''}" data-dg="${i}">${esc(d.title)}</button>`).join('')}</div>
  <div class="card"><span class="tag">${esc(label(D.sec))}</span><div class="q">${esc(D.title)}</div>
- <img src="${D.img}" alt="${esc(D.title)}" style="width:100%;border-radius:14px;border:3px solid #efe6d4">
+ <img src="${D.img}" id="dgimg" alt="${esc(D.title)}" style="width:100%;border-radius:14px;border:3px solid #efe6d4;cursor:zoom-in"><div class="best" style="text-align:center">🔍 Tap the picture to make it bigger</div>
  ${D.q?`<div style="margin:10px 0"><b>${esc(D.q)}</b><input type="text" id="dgq" autocomplete="off" style="margin-top:6px" ${st.rev?'disabled':''} value="${esc((st.vals||{}).q||'')}">${st.rev?`<div style="margin-top:6px"><b style="color:#2f9e44">${esc(D.qa)}</b> <button class="btn" data-mk="q:1" style="padding:6px 10px;${st.marks.q===1?'background:#d3f9d8':''}">⭕</button><button class="btn" data-mk="q:0" style="padding:6px 10px;${st.marks.q===0?'background:#ffe3e3':''}">❌</button></div>`:''}</div>`:''}
  ${rows}
  <div class="nav">${st.rev?`<span class="best" style="align-self:center">Marked ${done}/${nParts} · ⭕ ${score}</span><button class="btn go" onclick="dgInit()">🔁 Try again</button>`:`<span></span><button class="btn go" id="rvl">👀 Reveal answers</button>`}</div></div>`;
+ $('#dgimg').onclick=()=>{const z=document.createElement('div');z.style.cssText='position:fixed;inset:0;background:rgba(20,15,40,.92);z-index:60;overflow:auto;-webkit-overflow-scrolling:touch';z.innerHTML=`<div style="position:sticky;top:0;left:0;text-align:right;padding:10px"><button class="btn go">✖ Close</button></div><img src="${D.img}" style="width:180%;max-width:1400px;display:block">`;z.querySelector('button').onclick=()=>z.remove();document.body.appendChild(z)};
  document.querySelectorAll('[data-dg]').forEach(b=>b.onclick=e=>{e.stopPropagation();st={d:+b.dataset.dg,rev:false,marks:{}};dgDraw()});
  if(!st.rev)$('#rvl').onclick=()=>{st.vals={};D.parts.forEach((p,i)=>{if(p!==null)st.vals[i]=$('#dg'+i).value});if(D.q)st.vals.q=$('#dgq').value;st.rev=true;dgDraw()};
  document.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.mk.split(':');const first=!(k in st.marks);st.marks[k]=+v;if(first){if(+v){sGood();gain(2)}else sBad()}
