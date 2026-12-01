@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>French Test de Vocab – PDL 6–45</title>
+<style>
+  html, body { background: #eef3fb !important; margin: 0; padding: 0; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1f2a44; min-height: 100vh;
+  }
+  header {
+    background: #1e3a8a; color: #fff; padding: 18px 16px 14px; text-align: center;
+    border-bottom: 6px solid #dc2626;
+  }
+  header h1 { margin: 0; font-size: 1.5rem; }
+  header p { margin: 4px 0 0; opacity: .85; font-size: .95rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 14px 10px 4px; }
+  nav button {
+    border: 2px solid #1e3a8a; background: #fff; color: #1e3a8a; font-weight: 700;
+    padding: 9px 14px; border-radius: 999px; cursor: pointer; font-size: .95rem;
+  }
+  nav button.active { background: #1e3a8a; color: #fff; }
+  main { max-width: 680px; margin: 0 auto; padding: 12px 14px 40px; }
+  .card {
+    background: #fff; border-radius: 18px; padding: 22px 20px; margin-top: 12px;
+    box-shadow: 0 4px 14px rgba(30,58,138,.12);
+  }
+  .meta { display: flex; justify-content: space-between; font-size: .9rem; color: #5b6785; margin-bottom: 8px; }
+  .bar { height: 10px; background: #e3e9f5; border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
+  .bar > div { height: 100%; background: linear-gradient(90deg,#2563eb,#60a5fa); transition: width .3s; }
+  .tag { display: inline-block; background: #fde68a; color: #7c5a00; font-size: .75rem; font-weight: 700;
+         padding: 3px 9px; border-radius: 99px; margin-bottom: 10px; }
+  .q { font-size: 1.35rem; font-weight: 700; line-height: 1.45; margin: 4px 0 18px; }
+  .q .blank { display: inline-block; min-width: 90px; border-bottom: 3px solid #1e3a8a; }
+  .opts { display: grid; gap: 10px; }
+  .opt {
+    text-align: left; border: 2px solid #cfd8ea; background: #f8faff; padding: 13px 15px;
+    border-radius: 12px; font-size: 1.1rem; cursor: pointer; font-weight: 600; color: #1f2a44;
+  }
+  .opt:hover:not(:disabled) { border-color: #2563eb; }
+  .opt.right { background: #dcfce7; border-color: #16a34a; }
+  .opt.wrong { background: #fee2e2; border-color: #dc2626; }
+  input.ans {
+    width: 100%; font-size: 1.3rem; padding: 12px 14px; border: 2px solid #cfd8ea; border-radius: 12px;
+    font-family: inherit;
+  }
+  input.ans:focus { outline: none; border-color: #2563eb; }
+  input.ans.right { background: #dcfce7; border-color: #16a34a; }
+  input.ans.wrong { background: #fee2e2; border-color: #dc2626; }
+  .accents { display: flex; gap: 6px; margin: 10px 0 4px; flex-wrap: wrap; }
+  .accents button {
+    font-size: 1.1rem; width: 42px; height: 40px; border-radius: 10px; border: 1px solid #cfd8ea;
+    background: #fff; cursor: pointer; font-weight: 700;
+  }
+  .fb { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-weight: 600; display: none; line-height: 1.5; }
+  .fb.ok { display: block; background: #dcfce7; color: #14532d; }
+  .fb.no { display: block; background: #fee2e2; color: #7f1d1d; }
+  .fb.warn { display: block; background: #fef3c7; color: #78350f; }
+  .row { display: flex; gap: 10px; margin-top: 18px; }
+  .row button, .btn {
+    flex: 1; padding: 13px; border-radius: 12px; border: none; font-size: 1.05rem; font-weight: 700; cursor: pointer;
+  }
+  .primary { background: #1e3a8a; color: #fff; }
+  .secondary { background: #e3e9f5; color: #1e3a8a; }
+  .primary:disabled, .secondary:disabled { opacity: .4; cursor: default; }
+  .speak { border: none; background: #e0e7ff; border-radius: 10px; padding: 6px 10px; cursor: pointer; font-size: 1.1rem; margin-left: 6px; vertical-align: middle; }
+  /* flashcards */
+  .flash {
+    height: 230px; perspective: 1000px; cursor: pointer; margin-bottom: 6px;
+  }
+  .flash-inner { position: relative; width: 100%; height: 100%; transition: transform .5s; transform-style: preserve-3d; }
+  .flash.flipped .flash-inner { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; text-align: center;
+  }
+  .front { background: #1e3a8a; color: #fff; }
+  .back { background: #fff7ed; color: #7c2d12; transform: rotateY(180deg); border: 3px solid #fdba74; }
+  .face .big { font-size: 2.1rem; font-weight: 800; }
+  .face .small { font-size: .95rem; opacity: .8; margin-top: 8px; }
+  .hint { text-align: center; color: #5b6785; font-size: .85rem; }
+  /* match */
+  .match { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile {
+    padding: 14px 8px; border-radius: 12px; border: 2px solid #cfd8ea; background: #f8faff; font-weight: 700;
+    font-size: 1.05rem; cursor: pointer; text-align: center; min-height: 54px;
+  }
+  .tile.sel { border-color: #2563eb; background: #dbeafe; }
+  .tile.done { background: #dcfce7; border-color: #16a34a; color: #166534; cursor: default; opacity: .6; }
+  .tile.bad { background: #fee2e2; border-color: #dc2626; }
+  /* results */
+  .score { font-size: 3rem; font-weight: 800; text-align: center; color: #1e3a8a; margin: 6px 0; }
+  .center { text-align: center; }
+  .review { margin-top: 16px; }
+  .review div { padding: 10px 12px; border-left: 4px solid #dc2626; background: #fff5f5; margin-bottom: 8px; border-radius: 8px; font-size: .98rem; line-height: 1.5; }
+  .home-grid { display: grid; gap: 10px; margin-top: 10px; }
+  .home-grid button { text-align: left; padding: 16px; border-radius: 14px; border: 2px solid #cfd8ea; background: #fff; cursor: pointer; font-size: 1.05rem; }
+  .home-grid button b { color: #1e3a8a; }
+  .home-grid button span { display: block; color: #5b6785; font-size: .88rem; margin-top: 3px; }
+  table.vocab { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  table.vocab td { padding: 8px 6px; border-bottom: 1px solid #e3e9f5; }
+  table.vocab td:first-child { font-weight: 700; color: #1e3a8a; }
+  .act { background: #eef3fb; font-weight: 800; color: #5b6785; font-size: .85rem; }
+  canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 99; }
+  .chips { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 10px; }
+  .chip { border:2px solid #cfd8ea; background:#fff; color:#5b6785; padding:7px 13px; border-radius:999px; font-weight:700; cursor:pointer; }
+  .chip.on { background:#dbeafe; border-color:#2563eb; color:#1e3a8a; }
+  .built, .pool { display:flex; flex-wrap:wrap; gap:8px; min-height:56px; padding:10px; border-radius:12px; }
+  .built { background:#eef3fb; border:2px dashed #93a5cf; margin-bottom:12px; }
+  .word { border:2px solid #cfd8ea; background:#fff; padding:9px 12px; border-radius:10px; font-size:1.05rem; font-weight:700; cursor:pointer; }
+  .word.on { background:#dbeafe; border-color:#2563eb; }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<header>
+  <h1>🇫🇷 Test de Vocab — PDL 6–45</h1>
+  <p>Un jour bizarre! · Activities 6–40 · P36a, P37, P44a/b, P45, P46a/b, P47</p>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<script>
+// ===== DATA — PDL 6–45 (Activities 6–40; no words for 41–45) =====
+// Source: P29–P30 word list, P36a/P37 (6–14), P44a/P44b/P45 (15–29), P46a/P46b/P47 (31–40)
+const GROUPS = { A: "PDL 6–14", B: "PDL 15–29", C: "PDL 31–40" };
+const VOCAB = [
+  // --- 6–14 ---
+  { g: "A", act: "6", fr: "quelquefois", en: "sometimes" },
+  { g: "A", act: "6", fr: "temps", art: "le", en: "weather" },
+  { g: "A", act: "6", fr: "pleut", en: "it's raining / rains" },
+  { g: "A", act: "6", fr: "soleil", art: "le/un", en: "sun" },
+  { g: "A", act: "6", fr: "nuage", art: "le/un", en: "cloud" },
+  { g: "A", act: "6", fr: "neige", en: "snow / it snows" },
+  { g: "A", act: "6", fr: "tante", art: "la/une", en: "aunt" },
+  { g: "A", act: "6", fr: "oncle", art: "l'/un", en: "uncle" },
+  { g: "A", act: "7", fr: "important(e)", en: "important" },
+  { g: "A", act: "7", fr: "expression", art: "l'/une", en: "expression" },
+  { g: "A", act: "8", fr: "dort", en: "sleeps" },
+  { g: "A", act: "9", fr: "rentre", en: "re-enters / goes back in" },
+  { g: "A", act: "9", fr: "pas du tout", en: "not at all" },
+  { g: "A", act: "9", fr: "lui", en: "him" },
+  { g: "A", act: "9", fr: "enfin", en: "finally" },
+  { g: "A", act: "12", fr: "sourit", en: "smiles" },
+  { g: "A", act: "12", fr: "baisse", en: "lowers" },
+  { g: "A", act: "12", fr: "quatrième", en: "4th (fourth)" },
+  { g: "A", act: "12", fr: "cinquième", en: "5th (fifth)" },
+  { g: "A", act: "12", fr: "sixième", en: "6th (sixth)" },
+  { g: "A", act: "13", fr: "image", art: "l'/une", en: "picture" },
+  { g: "A", act: "14", fr: "lance", en: "throws" },
+  { g: "A", act: "14", fr: "attrape", en: "catches" },
+  // --- 15–29 ---
+  { g: "B", act: "15", fr: "difficile", en: "difficult" },
+  { g: "B", act: "15", fr: "facile", en: "easy" },
+  { g: "B", act: "15", fr: "correct(e)", en: "correct" },
+  { g: "B", act: "16", fr: "ce", en: "this (m)" },
+  { g: "B", act: "16", fr: "ces", en: "these (pl)" },
+  { g: "B", act: "16", fr: "chandail", art: "le/un", en: "sweater" },
+  { g: "B", act: "16", fr: "passé", en: "past" },
+  { g: "B", act: "18–21", fr: "spectateur", art: "le/un", en: "spectator" },
+  { g: "B", act: "18–21", fr: "dos", art: "le/un", en: "back (body)" },
+  { g: "B", act: "18–21", fr: "espace", art: "l'/un", en: "space" },
+  { g: "B", act: "18–21", fr: "fâché(e)", en: "angry" },
+  { g: "B", act: "18–21", fr: "intelligent(e)", en: "intelligent" },
+  { g: "B", act: "18–21", fr: "rencontre", en: "meets" },
+  { g: "B", act: "18–21", fr: "magique", en: "magical" },
+  { g: "B", act: "23–29", fr: "escalier", art: "l'/un", en: "stair" },
+  { g: "B", act: "23–29", fr: "salade", art: "la/une", en: "salad" },
+  { g: "B", act: "23–29", fr: "déjeuner", art: "le/un", en: "lunch" },
+  { g: "B", act: "23–29", fr: "vacances", art: "les/des", en: "vacation" },
+  { g: "B", act: "23–29", fr: "espère", en: "hopes" },
+  { g: "B", act: "23–29", fr: "y", en: "there" },
+  { g: "B", act: "23–29", fr: "présentation", art: "la/une", en: "presentation" },
+  { g: "B", act: "23–29", fr: "essaie", en: "tries" },
+  // --- 31–40 ---
+  { g: "C", act: "31", fr: "lave", en: "washes (something/someone)" },
+  { g: "C", act: "31", fr: "se lave", en: "gets washed" },
+  { g: "C", act: "31", fr: "sale", en: "dirty" },
+  { g: "C", act: "31", fr: "propre", en: "clean" },
+  { g: "C", act: "31", fr: "cheveux", art: "les/des", en: "hair" },
+  { g: "C", act: "31", fr: "visage", art: "le/un", en: "face" },
+  { g: "C", act: "31", fr: "tout seul", en: "all alone (m)" },
+  { g: "C", act: "31", fr: "toute seule", en: "all alone (f)" },
+  { g: "C", act: "33–34", fr: "me", en: "to me / myself" },
+  { g: "C", act: "33–34", fr: "oiseau", art: "l'/un", en: "bird" },
+  { g: "C", act: "40", fr: "rôle", art: "le/un", en: "role in a play" },
+  { g: "C", act: "40", fr: "costume", art: "le/un", en: "play costume" },
+  { g: "C", act: "40", fr: "voix", art: "la/une", en: "voice" }
+];
+
+// Write-the-word lists (P36a, P44b, P46b) — English prompt → French
+const SPELL = [
+  ["A", "uncle", "oncle"], ["A", "important", "important"], ["A", "sometimes", "quelquefois"], ["A", "picture", "image"],
+  ["A", "smile(s)", "sourit"], ["A", "lower(s)", "baisse"], ["A", "snow", "neige"], ["A", "expression", "expression"],
+  ["A", "cloud", "nuage"], ["A", "weather", "temps"], ["A", "raining", "pleut"], ["A", "sleep(s)", "dort"],
+  ["A", "aunt", "tante"], ["A", "reenter(s)", "rentre"], ["A", "finally", "enfin"], ["A", "him", "lui"],
+  ["A", "sun", "soleil"], ["A", "4th", "quatrième"], ["A", "5th", "cinquième"], ["A", "6th", "sixième"],
+  ["A", "throw(s)", "lance"], ["A", "catch(es)", "attrape"], ["A", "not at all", "pas du tout"],
+  ["B", "difficult", "difficile"], ["B", "vacation", "vacances"], ["B", "presentation", "présentation"], ["B", "sweater", "chandail"],
+  ["B", "space", "espace"], ["B", "intelligent", "intelligent"], ["B", "salad", "salade"], ["B", "easy", "facile"],
+  ["B", "try / tries", "essaie"], ["B", "correct", "correct"], ["B", "back (body)", "dos"], ["B", "this (m)", "ce"],
+  ["B", "these", "ces"], ["B", "angry", "fâché"], ["B", "magical", "magique"], ["B", "hope(s)", "espère"],
+  ["B", "meet(s)", "rencontre"], ["B", "stair", "escalier"], ["B", "spectator", "spectateur"], ["B", "lunch", "déjeuner"],
+  ["B", "past", "passé"], ["B", "there", "y"],
+  ["C", "all alone (m)", "tout seul"], ["C", "bird", "oiseau"], ["C", "role", "rôle"], ["C", "to me / myself", "me"],
+  ["C", "clean", "propre"], ["C", "face", "visage"], ["C", "voice", "voix"], ["C", "get washed", "se lave"],
+  ["C", "costume", "costume"], ["C", "hair", "cheveux"], ["C", "wash", "lave"], ["C", "all alone (f)", "toute seule"],
+  ["C", "dirty", "sale"]
+].map(([g, en, a]) => ({ g, en, a }));
+
+// Sentences (P37, P45, P47). alts = other accepted answers
+const SENT = [
+  // P37 — PDL 6–14
+  ["A", "Quand tu fais une chose un peu… (pas toujours) = ___", "quelquefois", "When you do something a little (not always) = ___"],
+  ["A", "Quel ___ fait-il? Il y a du soleil.", "temps", "What's the ___ like? It's sunny."],
+  ["A", "Il y a beaucoup de nuages et il ___ aujourd'hui, alors je porte un chapeau.", "pleut", "Lots of clouds and it's ___ today, so I wear a hat."],
+  ["A", "Il n'y a pas de nuages aujourd'hui. Le ___ brille dans le ciel.", "soleil", "No clouds today. The ___ shines in the sky."],
+  ["A", "Quand il pleut, il y a beaucoup de ___ dans le ciel.", "nuages", "When it rains there are lots of ___ in the sky.", ["nuage"]],
+  ["A", "Quand il fait froid, il ne pleut pas. Il ___! On fait les bonhommes de neige!", "neige", "When it's cold it doesn't rain. It ___! We make snowmen!"],
+  ["A", "La sœur de ma mère est ma ___.", "tante", "My mom's sister is my ___."],
+  ["A", "Le frère de ma mère est mon ___.", "oncle", "My mom's brother is my ___."],
+  ["A", "Madame dit: « Fais le travail. C'est très ___! »", "important", "Madame says: 'Do the work. It's very ___!'"],
+  ["A", "Quand on lit la pièce on doit lire avec beaucoup d'___.", "expression", "When we read the play we must read with lots of ___."],
+  ["A", "Il ___ quand il est fatigué.", "dort", "He ___ when he is tired."],
+  ["A", "Une autre phrase pour 'Il retourne à la maison' est 'Il ___ à la maison'.", "rentre", "Another way to say 'He returns home' is 'He ___ home'."],
+  ["A", "Je n'aime pas le chocolat, ___!", "pas du tout", "I don't like chocolate, ___!"],
+  ["A", "Je parle à Jean. → Je parle à ___.", "lui", "I talk to Jean. → I talk to ___."],
+  ["A", "Un autre mot pour 'finalement' est ___.", "enfin", "Another word for 'finally' is ___."],
+  ["A", "Elle est contente et elle ___.", "sourit", "She is happy and she ___."],
+  ["A", "Le contraire de lève (Lève la main) est ___.", "baisse", "The opposite of 'raise' (raise your hand) is ___."],
+  ["A", "Regarde l'___ dans la pièce. C'est Peter Pan et son ombre!", "image", "Look at the ___ in the play. It's Peter Pan and his shadow!"],
+  ["A", "Il ___ la balle.", "lance", "He ___ the ball."],
+  ["A", "Quelqu'un lance un football et j'___ le football.", "attrape", "Someone throws a football and I ___ the football."],
+  // P45 — PDL 15–29
+  ["B", "Si tu ne peux pas bien parler en français, on dit que la classe de français est très ___.", "difficile", "If you can't speak French well, French class is very ___."],
+  ["B", "Si on peut bien parler en français, on dit que c'est ___.", "facile", "If you can speak French well, it's ___."],
+  ["B", "Si la réponse est ___, je fais une coche.", "correcte", "If the answer is ___, I make a check mark.", ["correct"]],
+  ["B", "___ garçon est grand.", "ce", "___ boy is tall."],
+  ["B", "___ crayons sont cassés!", "ces", "___ pencils are broken!"],
+  ["B", "En été, je porte un T-shirt, mais en hiver, je porte un ___.", "chandail", "In summer I wear a T-shirt, but in winter I wear a ___."],
+  ["B", "Aujourd'hui c'est le présent, et hier c'était le ___.", "passé", "Today is the present, and yesterday was the ___."],
+  ["B", "Une personne qui regarde une présentation de la pièce est un ___.", "spectateur", "A person who watches the play is a ___."],
+  ["B", "Il a mal au ___! (back)", "dos", "His ___ hurts!"],
+  ["B", "Dans une phrase il y a 'mot' '___' 'mot' 'point'.", "espace", "In a sentence there is 'word' '___' 'word' 'period'."],
+  ["B", "Si quelqu'un n'est pas gentil, je vais être très ___!", "fâché", "If someone isn't nice, I'll be very ___!", ["fâchée"]],
+  ["B", "Elle est très ___ parce qu'elle a un A+ sur le test!", "intelligente", "She is very ___ because she got an A+!"],
+  ["B", "Il est très ___ parce qu'il a un A+ sur le test!", "intelligent", "He is very ___ because he got an A+!"],
+  ["B", "Dans le parc, je ___ un garçon qui s'appelle Fred.", "rencontre", "In the park, I ___ a boy named Fred."],
+  ["B", "On monte les ___ pour aller en haut.", "escaliers", "We climb the ___ to go upstairs.", ["escalier"]],
+  ["B", "On mange une ___ très délicieuse…", "salade", "We eat a very delicious ___…"],
+  ["B", "On mange une salade très délicieuse pour le ___.", "déjeuner", "We eat a very delicious salad for ___."],
+  ["B", "On prend des ___ en Floride. C'est fantastique!", "vacances", "We take a ___ in Florida. It's fantastic!"],
+  ["B", "Il ___ qu'il va bien faire sur le test!", "espère", "He ___ he will do well on the test!"],
+  ["B", "Je veux aller à Wonderland. Je veux ___ aller.", "y", "I want to go to Wonderland. I want to go ___."],
+  ["B", "On fait une ___ de la pièce dans la classe de français.", "présentation", "We do a ___ of the play in French class."],
+  ["B", "C'est important qu'on ___ sur le test.", "essaie", "It's important that we ___ on the test."],
+  // P47 — PDL 31–40
+  ["C", "Quelqu'un qui n'a pas d'amis est ___.", "tout seul", "Someone who has no friends is ___."],
+  ["C", "Une fille qui n'a pas d'amies est ___.", "toute seule", "A girl who has no friends is ___."],
+  ["C", "Tom doit prendre un bain parce qu'il est ___.", "sale", "Tom has to take a bath because he is ___."],
+  ["C", "Joe ___ Pico parce que le chien est sale.", "lave", "Joe ___ Pico because the dog is dirty."],
+  ["C", "Joe lave Pico. Maintenant, le chien est ___.", "propre", "Joe washes Pico. Now the dog is ___."],
+  ["C", "Elle ___ les cheveux parce que les cheveux sont sales.", "se lave", "She ___ her hair because it's dirty."],
+  ["C", "La bouche, les yeux et le nez sont sur le ___.", "visage", "The mouth, eyes and nose are on the ___."],
+  ["C", "Quelque chose qui vole dans le ciel est un ___.", "oiseau", "Something that flies in the sky is a ___."],
+  ["C", "Le personnage de Peter Pan porte un ___ vert.", "costume", "Peter Pan wears a green ___."],
+  ["C", "On parle avec beaucoup d'expression et une ___ forte.", "voix", "We speak with lots of expression and a strong ___."],
+  ["C", "Qui veut jouer le ___ de Brigitte dans la pièce?", "rôle", "Who wants to play the ___ of Brigitte in the play?"],
+  ["C", "Si je parle à toi je te parle. Si tu parles à moi, tu ___ parles.", "me", "If you talk to me, you talk ___ (to me)."]
+].map(([g, s, a, en, alts]) => ({ g, s, a, en, alts: alts || [] }));
+
+// ===== HELPERS =====
+const $ = s => document.querySelector(s);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const strip = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function norm(s) {
+  return s.toLowerCase().replace(/[’`]/g, "'").replace(/[.!?,«»]/g, " ")
+    .replace(/^\s*(le|la|les|un|une|des)\s+/, "").replace(/^\s*l'/, "").replace(/^\s*j'/, "")
+    .replace(/\s+/g, " ").trim();
+}
+function check(input, answers) {
+  const a = norm(input);
+  for (const ans of answers) if (a === norm(ans)) return "ok";
+  for (const ans of answers) if (strip(a) === strip(norm(ans))) return "accent";
+  return "no";
+}
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const fullFr = v => (v.art ? "(" + v.art + ") " : "") + v.fr;
+
+// ===== SPEECH =====
+let voices = [];
+function loadVoices() { voices = speechSynthesis.getVoices(); }
+if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function getBestVoice() {
+  const fr = voices.filter(v => /^fr/i.test(v.lang));
+  const pref = ["Amélie", "Amelie", "Google français", "Microsoft Sylvie", "Microsoft Denise", "Thomas", "Audrey", "Marie"];
+  for (const p of pref) { const v = fr.find(v => v.name.includes(p)); if (v) return v; }
+  return fr.find(v => /fr-CA/i.test(v.lang)) || fr[0] || null;
+}
+function say(text) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/\(e\)/g, ""));
+  const v = getBestVoice(); if (v) u.voice = v;
+  u.lang = v ? v.lang : "fr-CA"; u.rate = 0.85;
+  speechSynthesis.speak(u);
+}
+const speakBtn = t => `<button class="speak" onclick="event.stopPropagation();say('${t.replace(/'/g, "\\'")}')">🔊</button>`;
+
+// ===== RANGE FILTER =====
+let groups = new Set(["A", "B", "C"]);
+const inG = x => groups.has(x.g);
+function chips() {
+  return `<div class="chips">${Object.entries(GROUPS).map(([k, l]) =>
+    `<button class="chip ${groups.has(k) ? "on" : ""}" onclick="toggleG('${k}')">${l}</button>`).join("")}</div>`;
+}
+function toggleG(k) {
+  if (groups.has(k)) { if (groups.size > 1) groups.delete(k); } else groups.add(k);
+  go(mode);
+}
+
+// ===== NAV =====
+const MODES = [
+  ["home", "🏠 Home"], ["flash", "🃏 Flashcards"], ["mc", "✅ Multiple Choice"],
+  ["spell", "✏️ Write the Word"], ["sent", "📝 Sentences"], ["match", "🔗 Match"], ["test", "🏆 Test"]
+];
+let mode = "home";
+function renderNav() {
+  $("#nav").innerHTML = MODES.map(([k, l]) => `<button class="${k === mode ? "active" : ""}" onclick="go('${k}')">${l}</button>`).join("");
+}
+function go(m) { mode = m; renderNav(); ({ home, flash: startFlash, mc: startMC, spell: startSpell, sent: startSent, match: startMatch, test: startTest })[m](); window.scrollTo(0, 0); }
+
+// ===== HOME =====
+function home() {
+  let rows = "", last = "";
+  VOCAB.filter(inG).forEach(v => {
+    const key = v.g + v.act;
+    if (key !== last) { rows += `<tr><td colspan="3" class="act">${GROUPS[v.g]} · Activity ${v.act}</td></tr>`; last = key; }
+    rows += `<tr><td>${esc(fullFr(v))}</td><td>${esc(v.en)}</td><td>${speakBtn(v.fr)}</td></tr>`;
+  });
+  $("#app").innerHTML = `
+    <div class="card">
+      <b>Choose what to study:</b> ${chips()}
+      <p class="hint" style="margin:4px 0 0">Tap to turn sections on/off. Test day = all three!</p>
+    </div>
+    <div class="card">
+      <div class="home-grid">
+        <button onclick="go('flash')"><b>🃏 Flashcards</b><span>Tap to flip, 🔊 to hear the word.</span></button>
+        <button onclick="go('mc')"><b>✅ Multiple Choice</b><span>French ↔ English.</span></button>
+        <button onclick="go('spell')"><b>✏️ Write the Word</b><span>Like P36a, P44b, P46b — see English, write French.</span></button>
+        <button onclick="go('sent')"><b>📝 Sentences</b><span>Like P37, P45, P47 — fill in the blank.</span></button>
+        <button onclick="go('match')"><b>🔗 Match</b><span>Match French with English.</span></button>
+        <button onclick="go('test')"><b>🏆 Practice Test</b><span>30 mixed questions — Test de Vocab practice.</span></button>
+      </div>
+    </div>
+    <div class="card">
+      <b>📖 Word list (${VOCAB.filter(inG).length} words)</b>
+      <table class="vocab">${rows}</table>
+      <p class="hint" style="margin-top:12px">💡 Watch the accents: quatrième, cinquième, sixième, fâché, passé, déjeuner, espère, présentation, rôle</p>
+    </div>`;
+}
+
+// ===== FLASHCARDS =====
+let fc = { list: [], i: 0, frFirst: true };
+function startFlash() { fc = { list: shuffle(VOCAB.filter(inG)), i: 0, frFirst: fc.frFirst }; drawFlash(); }
+function drawFlash() {
+  const v = fc.list[fc.i];
+  const frontTxt = fc.frFirst ? fullFr(v) : v.en, backTxt = fc.frFirst ? v.en : fullFr(v);
+  $("#app").innerHTML = `
+    <div class="card">
+      ${chips()}
+      <div class="meta"><span>Card ${fc.i + 1} / ${fc.list.length}</span><span>${GROUPS[v.g]} · Act. ${v.act}</span></div>
+      <div class="bar"><div style="width:${(fc.i + 1) / fc.list.length * 100}%"></div></div>
+      <div class="flash" onclick="this.classList.toggle('flipped')">
+        <div class="flash-inner">
+          <div class="face front"><div class="big">${esc(frontTxt)}</div><div class="small">${fc.frFirst ? "Français" : "English"} · tap to flip</div></div>
+          <div class="face back"><div class="big">${esc(backTxt)}</div><div class="small">${fc.frFirst ? "English" : "Français"}</div></div>
+        </div>
+      </div>
+      <p class="hint">${speakBtn(v.fr)} Listen</p>
+      <div class="row">
+        <button class="secondary" onclick="fc.i--;drawFlash()" ${fc.i === 0 ? "disabled" : ""}>◀ Prev</button>
+        <button class="primary" onclick="fc.i++;drawFlash()" ${fc.i === fc.list.length - 1 ? "disabled" : ""}>Next ▶</button>
+      </div>
+      <div class="row">
+        <button class="secondary" onclick="fc.frFirst=!fc.frFirst;drawFlash()">🔄 Show ${fc.frFirst ? "English" : "French"} first</button>
+        <button class="secondary" onclick="startFlash()">🔀 Shuffle</button>
+      </div>
+    </div>`;
+}
+
+// ===== QUESTION BUILDERS =====
+function mcQuestion(v) {
+  const pool = VOCAB.filter(x => x !== v && x.en !== v.en);
+  const others = shuffle(pool).slice(0, 3);
+  if (Math.random() < 0.5) {
+    return { type: "mc", tag: "French → English", prompt: `What does <b>« ${esc(fullFr(v))} »</b> mean?`, say: v.fr,
+      answer: v.en, options: shuffle([v, ...others].map(x => x.en)) };
+  }
+  return { type: "mc", tag: "English → French", prompt: `How do you say <b>“${esc(v.en)}”</b> in French?`,
+    answer: fullFr(v), options: shuffle([v, ...others].map(x => fullFr(x))) };
+}
+function spellQuestion(s) {
+  return { type: "type", tag: "Write the word · " + GROUPS[s.g], prompt: `Write in French: <b>${esc(s.en)}</b>`, answer: s.a, alts: [] };
+}
+function sentQuestion(s) {
+  const html = esc(s.s).replace("___", '<span class="blank">&nbsp;</span>');
+  return { type: "type", tag: "Sentence · " + GROUPS[s.g], prompt: html, sub: s.en, answer: s.a, alts: s.alts,
+    full: s.s.replace("___", s.a) };
+}
+
+// ===== QUIZ ENGINE =====
+let Q = { list: [], i: 0, answers: [], title: "", restart: null };
+function runQuiz(list, title, restart) { Q = { list, i: 0, answers: new Array(list.length).fill(null), title, restart }; drawQ(); }
+function drawQ() {
+  const q = Q.list[Q.i], done = Q.answers[Q.i];
+  const score = Q.answers.filter(a => a && a.ok).length, answered = Q.answers.filter(Boolean).length;
+  let body;
+  if (q.type === "mc") {
+    body = `<div class="opts">${q.options.map((o, k) => {
+      let cls = "";
+      if (done) { if (o === q.answer) cls = "right"; else if (o === done.given) cls = "wrong"; }
+      return `<button class="opt ${cls}" ${done ? "disabled" : ""} onclick="answerMC(${k})">${esc(o)}</button>`;
+    }).join("")}</div>`;
+  } else {
+    body = `
+      <input class="ans ${done ? (done.ok ? "right" : "wrong") : ""}" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false"
+        placeholder="Type in French…" value="${done ? esc(done.given) : ""}" ${done ? "disabled" : ""}
+        onkeydown="if(event.key==='Enter'){answerType()}">
+      ${done ? "" : `<div class="accents">${["é", "è", "ê", "à", "â", "ô", "ç", "î", "û", "œ"].map(c => `<button onclick="addChar('${c}')">${c}</button>`).join("")}</div>
+      <div class="row" style="margin-top:8px"><button class="primary" onclick="answerType()">Check ✔</button></div>`}`;
+  }
+  let fb = "";
+  if (done) {
+    if (done.ok && done.accent) fb = `<div class="fb warn">⚠️ Almost! Watch the accent: <b>${esc(q.answer)}</b></div>`;
+    else if (done.ok) fb = `<div class="fb ok">🎉 Correct!${q.full ? "<br>" + esc(q.full) : ""}</div>`;
+    else fb = `<div class="fb no">❌ The answer is <b>${esc(q.answer)}</b>${q.full ? "<br>" + esc(q.full) : ""}</div>`;
+  }
+  $("#app").innerHTML = `
+    <div class="card">
+      <div class="meta"><span>${esc(Q.title)} · ${Q.i + 1} / ${Q.list.length}</span><span>⭐ ${score} / ${answered}</span></div>
+      <div class="bar"><div style="width:${answered / Q.list.length * 100}%"></div></div>
+      <span class="tag">${q.tag}</span>
+      <div class="q">${q.prompt} ${q.say ? speakBtn(q.say) : ""}</div>
+      ${q.sub ? `<details style="margin:-8px 0 14px;color:#5b6785"><summary style="cursor:pointer">English help</summary>${esc(q.sub)}</details>` : ""}
+      ${body}
+      ${fb}
+      <div class="row">
+        <button class="secondary" onclick="Q.i--;drawQ()" ${Q.i === 0 ? "disabled" : ""}>◀ Prev</button>
+        ${Q.i === Q.list.length - 1
+          ? `<button class="primary" onclick="showResults()" ${answered < Q.list.length ? "disabled" : ""}>See results 🏁</button>`
+          : `<button class="primary" onclick="Q.i++;drawQ()">Next ▶</button>`}
+      </div>
+    </div>`;
+  const inp = $("#ans"); if (inp && !done) inp.focus();
+}
+function addChar(c) { const i = $("#ans"); const p = i.selectionStart ?? i.value.length; i.value = i.value.slice(0, p) + c + i.value.slice(p); i.focus(); i.setSelectionRange(p + 1, p + 1); }
+function answerMC(k) { const q = Q.list[Q.i], g = q.options[k]; Q.answers[Q.i] = { given: g, ok: g === q.answer }; drawQ(); }
+function answerType() {
+  const v = $("#ans").value; if (!v.trim()) return;
+  const q = Q.list[Q.i], r = check(v, [q.answer, ...(q.alts || [])]);
+  Q.answers[Q.i] = { given: v, ok: r !== "no", accent: r === "accent" };
+  if (r !== "no") say(q.answer);
+  drawQ();
+}
+function showResults() {
+  const total = Q.list.length, score = Q.answers.filter(a => a.ok).length, pct = Math.round(score / total * 100);
+  const wrongIdx = Q.answers.map((a, i) => (!a.ok || a.accent) ? i : -1).filter(i => i >= 0);
+  const msg = pct === 100 ? "Parfait! 🌟" : pct >= 85 ? "Très bien! 👏" : pct >= 70 ? "Bien! Keep practicing 💪" : "Let's review and try again 📚";
+  $("#app").innerHTML = `
+    <div class="card center">
+      <h2 style="margin:0">${esc(Q.title)} — Results</h2>
+      <div class="score">${score} / ${total}</div>
+      <p style="font-size:1.2rem;font-weight:700">${pct}% · ${msg}</p>
+      <div class="row">
+        <button class="primary" onclick="Q.restart()">🔁 Try again</button>
+        ${wrongIdx.length ? `<button class="secondary" onclick="retryWrong()">❗ Redo mistakes (${wrongIdx.length})</button>` : ""}
+      </div>
+    </div>
+    ${wrongIdx.length ? `<div class="card review"><b>Review</b><br><br>${wrongIdx.map(i => {
+      const q = Q.list[i], a = Q.answers[i];
+      return `<div>${q.prompt}<br>Your answer: <s>${esc(a.given)}</s> → <b>${esc(q.answer)}</b>${a.accent ? " (accent!)" : ""}</div>`;
+    }).join("")}</div>` : ""}`;
+  if (pct >= 85) confetti();
+}
+function retryWrong() {
+  const list = Q.answers.map((a, i) => (!a.ok || a.accent) ? Q.list[i] : null).filter(Boolean);
+  runQuiz(shuffle(list), "Mistakes", Q.restart);
+}
+
+// ===== MODES =====
+const withChips = fn => () => { fn(); $("#app").insertAdjacentHTML("afterbegin", `<div class="card" style="padding:12px 16px">${chips()}</div>`); };
+const startMC = withChips(() => runQuiz(shuffle(VOCAB.filter(inG)).map(mcQuestion), "Multiple Choice", startMC));
+const startSpell = withChips(() => runQuiz(shuffle(SPELL.filter(inG)).map(spellQuestion), "Write the Word", startSpell));
+const startSent = withChips(() => runQuiz(shuffle(SENT.filter(inG)).map(sentQuestion), "Sentences", startSent));
+const startTest = withChips(() => {
+  const mcs = shuffle(VOCAB.filter(inG)).slice(0, 8).map(mcQuestion);
+  const sp = shuffle(SPELL.filter(inG)).slice(0, 10).map(spellQuestion);
+  const se = shuffle(SENT.filter(inG)).slice(0, 12).map(sentQuestion);
+  runQuiz(shuffle([...mcs, ...sp, ...se]), "Practice Test", startTest);
+});
+
+// ===== MATCH =====
+let M = {};
+function startMatch() {
+  const set = shuffle(VOCAB.filter(inG)).slice(0, 6);
+  M = { set, left: shuffle(set.map((v, i) => ({ t: fullFr(v), id: i }))), right: shuffle(set.map((v, i) => ({ t: v.en, id: i }))), sel: null, done: new Set(), tries: 0 };
+  drawMatch();
+}
+function drawMatch() {
+  const tile = (side, o) => `<button class="tile ${M.done.has(o.id) ? "done" : ""} ${M.sel && M.sel.side === side && M.sel.id === o.id ? "sel" : ""}"
+     id="${side}${o.id}" ${M.done.has(o.id) ? "disabled" : ""} onclick="pick('${side}',${o.id})">${esc(o.t)}</button>`;
+  let grid = "";
+  for (let i = 0; i < M.left.length; i++) grid += tile("L", M.left[i]) + tile("R", M.right[i]);
+  const fin = M.done.size === M.set.length;
+  $("#app").innerHTML = `
+    <div class="card">
+      ${chips()}
+      <div class="meta"><span>Match French ↔ English</span><span>${M.done.size} / ${M.set.length} · tries: ${M.tries}</span></div>
+      <div class="bar"><div style="width:${M.done.size / M.set.length * 100}%"></div></div>
+      <div class="match">${grid}</div>
+      ${fin ? `<div class="fb ok">🎉 All matched in ${M.tries} tries!</div>` : ""}
+      <div class="row"><button class="primary" onclick="startMatch()">🔀 New set</button></div>
+    </div>`;
+  if (fin && M.tries <= M.set.length + 1) confetti();
+}
+function pick(side, id) {
+  if (!M.sel || M.sel.side === side) { M.sel = { side, id }; if (side === "L") say(M.set[id].fr); drawMatch(); return; }
+  M.tries++;
+  if (M.sel.id === id) { M.done.add(id); M.sel = null; drawMatch(); }
+  else {
+    document.getElementById(M.sel.side + M.sel.id).classList.add("bad"); document.getElementById(side + id).classList.add("bad");
+    M.sel = null; setTimeout(drawMatch, 500);
+  }
+}
+
+// ===== CONFETTI =====
+function confetti() {
+  const c = $("#confetti"), ctx = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  const cols = ["#1e3a8a", "#dc2626", "#facc15", "#16a34a", "#60a5fa"];
+  const ps = Array.from({ length: 140 }, () => ({ x: Math.random() * c.width, y: -20 - Math.random() * c.height * .5,
+    vx: (Math.random() - .5) * 3, vy: 2 + Math.random() * 4, r: 4 + Math.random() * 5, col: cols[Math.floor(Math.random() * cols.length)], a: Math.random() * 6 }));
+  let f = 0;
+  (function tick() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.a += .1; ctx.fillStyle = p.col; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 1.6); ctx.restore(); });
+    if (++f < 180) requestAnimationFrame(tick); else ctx.clearRect(0, 0, c.width, c.height);
+  })();
+}
+
+renderNav(); home();
+
+</script>
+</body>
+</html>
