@@ -413,9 +413,12 @@ function mtDraw(){
 }
 
 /* Diagram: write first → Reveal → self-mark */
-function dgInit(){st={d:0,rev:false,marks:{}};dgDraw()}
+const dgList=()=>sec==='All'?DG:DG.filter(d=>d.sec===sec);
+function dgInit(){st={d:0,rev:false,marks:{}};
+ if(!dgList().length){$('#app').innerHTML=`<div class="card center"><div style="font-size:50px">🔎</div><p style="font-weight:800">No map for ${esc(label(sec))}.</p><p class="best">Maps are in: ${[...new Set(DG.map(d=>label(d.sec)))].map(esc).join(', ')}</p><button class="btn go" onclick="sec='All';start()">⭐ Show all maps</button></div>`;return}
+ dgDraw()}
 function dgDraw(){
- const D=DG[st.d];
+ const L=dgList(),D=L[st.d];
  const rows=D.parts.map((p,i)=>p===null?'':(st.rev?`<div style="display:flex;align-items:center;gap:8px;margin:10px 0;padding:8px 10px;border-radius:14px;background:${st.marks[i]===1?'#ebfbee':st.marks[i]===0?'#fff5f5':'#faf8ff'}">
    <span class="tag" style="min-width:34px;text-align:center">${i+1}</span>
    <div style="flex:1;min-width:0"><div class="best">You wrote: ${esc((st.vals||{})[i]||'—')}</div><div style="font-weight:800;color:#2f9e44;font-size:19px">${esc(p)}</div></div>
@@ -425,18 +428,35 @@ function dgDraw(){
    <input type="text" id="dg${i}" placeholder="Write the name…" autocomplete="off" autocapitalize="off" style="flex:1;padding:10px;font-size:18px" value="${esc((st.vals||{})[i]||'')}"></div>`)).join('');
  const nParts=D.parts.filter(p=>p!==null).length+(D.q?1:0);
  const done=Object.keys(st.marks).length, score=Object.values(st.marks).filter(v=>v===1).length;
- $('#app').innerHTML=`<div class="chips">${DG.map((d,i)=>`<button class="${i===st.d?'on':''}" data-dg="${i}">${esc(d.title)}</button>`).join('')}</div>
+ $('#app').innerHTML=`<div class="chips">${L.length>1?L.map((d,i)=>`<button class="${i===st.d?'on':''}" data-dg="${i}">${esc(d.title)}</button>`).join(''):''}</div>
  <div class="card"><span class="tag">${esc(label(D.sec))}</span><div class="q">${esc(D.title)}</div>
  <img src="${D.img}" id="dgimg" alt="${esc(D.title)}" style="width:100%;border-radius:14px;border:3px solid #efe6d4;cursor:zoom-in"><div class="best" style="text-align:center">🔍 Tap the picture to make it bigger</div>
  ${D.q?`<div style="margin:10px 0"><b>${esc(D.q)}</b><input type="text" id="dgq" autocomplete="off" style="margin-top:6px" ${st.rev?'disabled':''} value="${esc((st.vals||{}).q||'')}">${st.rev?`<div style="margin-top:6px"><b style="color:#2f9e44">${esc(D.qa)}</b> <button class="btn" data-mk="q:1" style="padding:6px 10px;${st.marks.q===1?'background:#d3f9d8':''}">⭕</button><button class="btn" data-mk="q:0" style="padding:6px 10px;${st.marks.q===0?'background:#ffe3e3':''}">❌</button></div>`:''}</div>`:''}
  ${rows}
  <div class="nav">${st.rev?`<span class="best" style="align-self:center">Marked ${done}/${nParts} · ⭕ ${score}</span><button class="btn go" onclick="dgInit()">🔁 Try again</button>`:`<span></span><button class="btn go" id="rvl">👀 Reveal answers</button>`}</div></div>`;
- $('#dgimg').onclick=()=>{const z=document.createElement('div');z.style.cssText='position:fixed;inset:0;background:rgba(20,15,40,.92);z-index:60;overflow:auto;-webkit-overflow-scrolling:touch';z.innerHTML=`<div style="position:sticky;top:0;left:0;text-align:right;padding:10px"><button class="btn go">✖ Close</button></div><img src="${D.img}" style="width:180%;max-width:1400px;display:block">`;z.querySelector('button').onclick=()=>z.remove();document.body.appendChild(z)};
+ $('#dgimg').onclick=()=>zoomImg(D.img);
  document.querySelectorAll('[data-dg]').forEach(b=>b.onclick=e=>{e.stopPropagation();st={d:+b.dataset.dg,rev:false,marks:{}};dgDraw()});
  if(!st.rev)$('#rvl').onclick=()=>{st.vals={};D.parts.forEach((p,i)=>{if(p!==null)st.vals[i]=$('#dg'+i).value});if(D.q)st.vals.q=$('#dgq').value;st.rev=true;dgDraw()};
  document.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.mk.split(':');const first=!(k in st.marks);st.marks[k]=+v;if(first){if(+v){sGood();gain(2)}else sBad()}
    dgDraw();if(Object.keys(st.marks).length===nParts&&Object.values(st.marks).every(x=>x===1)){sWin();confetti();toast('🗺️ Perfect map!')}});
 }
 start();
+
+function zoomImg(src){
+ const z=document.createElement('div');
+ z.style.cssText='position:fixed;inset:0;background:#120e26;z-index:60;display:flex;align-items:center;justify-content:center;overflow:hidden';
+ z.innerHTML=`<img alt="" style="display:block;transition:transform .25s"><div style="position:fixed;top:10px;right:10px;display:flex;gap:8px;z-index:61"><button class="btn" id="zr">🔄 Rotate</button><button class="btn go" id="zc">✖ Close</button></div>`;
+ const im=z.querySelector('img');let rot=null;
+ const fit=()=>{const W=innerWidth,H=innerHeight-70,r=im.naturalWidth/im.naturalHeight;
+  if(rot===null)rot=(H>W&&r>1.15);
+  if(rot){const w=Math.min(H,W*r);im.style.width=w+'px';im.style.transform='rotate(90deg)'}
+  else{const w=Math.min(W-8,(H)*r);im.style.width=w+'px';im.style.transform='none'}};
+ im.onload=fit;im.src=src;
+ z.querySelector('#zc').onclick=()=>z.remove();
+ z.querySelector('#zr').onclick=()=>{rot=!rot;fit()};
+ z.onclick=e=>{if(e.target===z)z.remove()};
+ addEventListener('resize',fit);
+ document.body.appendChild(z);
+}
 
 </script></body></html>
