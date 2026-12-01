@@ -3,36 +3,79 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>History T4 – Ch. 7 Central Asia</title>
 <style>
-html,body{background:#e9f2f7!important;margin:0;color:#14324a;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
-.w{max-width:680px;margin:0 auto;padding:16px}
-h1{font-size:22px;margin:4px 0 2px}.sub{color:#4a6a82;font-size:14px;margin-bottom:12px}
-.tabs,.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-button{font:inherit;cursor:pointer;border-radius:10px;border:2px solid #14324a;background:#fff;color:#14324a;padding:8px 14px}
-button:focus-visible{outline:3px solid #f4a300;outline-offset:2px}
-.tabs button.on,.chips button.on{background:#14324a;color:#fff}
-.chips button{padding:5px 10px;font-size:14px;border-width:1px}
-.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 8px #14324a22;margin-top:10px}
-.bar{height:8px;background:#cfdde7;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#2a9d8f;width:0;transition:width .3s}
-.meta{display:flex;justify-content:space-between;font-size:14px;margin:6px 0}
-.q{font-size:19px;line-height:1.4;margin:10px 0 14px}
-.o{display:block;width:100%;text-align:left;margin:8px 0;padding:12px}
-.o.ok{background:#c9efe3;border-color:#2a9d8f}.o.no{background:#fadadd;border-color:#d6455d}
-input[type=text]{font:inherit;width:100%;box-sizing:border-box;padding:12px;border:2px solid #14324a;border-radius:10px}
-.fb{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:15px}
-.fb.ok{background:#c9efe3}.fb.no{background:#fadadd}
-.nav{display:flex;justify-content:space-between;margin-top:14px}
-.go{background:#14324a;color:#fff}
-.fc{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:21px;cursor:pointer}
-.fc small{display:block;font-size:13px;color:#4a6a82;margin-top:10px}
+html,body{background:#fff8ec!important;margin:0}
+*{box-sizing:border-box}
+body{color:#2b2350;font-family:"Trebuchet MS","Avenir Next",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:18px}
+.w{max-width:720px;margin:0 auto;padding:14px 14px 60px}
+.hero{background:linear-gradient(135deg,#6c5ce7,#a66cff);color:#fff;border-radius:24px;padding:18px 20px;position:relative;overflow:hidden;box-shadow:0 6px 0 #4b3bb8}
+.hero h1{margin:0;font-size:26px;letter-spacing:.3px}
+.hero .sub{opacity:.9;font-size:14px;margin-top:4px;line-height:1.4}
+.hero .mascot{position:absolute;right:14px;top:10px;font-size:46px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-6deg)}}
+.hud{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.pill{background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:15px;box-shadow:0 3px 0 #e8dcc4}
+.pill.fire{color:#e8590c}.pill.star{color:#d49b00}.pill.lvl{color:#6c5ce7}
+.pill button{all:unset;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 8px}
+.tabs button{border:none;border-radius:16px;padding:10px 4px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;background:#fff;color:#2b2350;box-shadow:0 4px 0 #e8dcc4;transition:transform .1s}
+.tabs button span{display:block;font-size:24px;margin-bottom:2px}
+.tabs button.on{background:#ffd43b;box-shadow:0 4px 0 #d4a800;transform:translateY(-2px)}
+.tabs button:active{transform:translateY(2px)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.chips button{border:2px solid transparent;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;background:#fff;color:#2b2350}
+.chips button.on{border-color:#2b2350;background:var(--c,#2b2350);color:#fff}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 6px 0 #e8dcc4;margin-top:10px;border-top:8px solid var(--c,#6c5ce7)}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;margin:6px 2px;color:#6b6290}
+.tag{display:inline-block;background:var(--c,#6c5ce7);color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800}
+.bar{height:14px;background:#efe6d4;border-radius:99px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#20c997,#51cf66);width:0;transition:width .4s;border-radius:99px}
+.q{font-size:22px;line-height:1.45;margin:12px 0 16px;font-weight:700}
+.o{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 16px;font:inherit;font-size:19px;font-weight:700;border:3px solid #e6def7;border-radius:16px;background:#faf8ff;color:#2b2350;cursor:pointer;transition:transform .08s}
+.o:hover{border-color:#a66cff}
+.o:active{transform:scale(.98)}
+.o .k{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;background:#e6def7;margin-right:10px;font-size:15px}
+.o.ok{background:#d3f9d8;border-color:#2f9e44;animation:pop .35s}
+.o.no{background:#ffe3e3;border-color:#e03131;animation:shake .35s}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tf .o{text-align:center;font-size:22px}
+@keyframes pop{50%{transform:scale(1.04)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+input[type=text]{font:inherit;font-size:20px;width:100%;padding:14px;border:3px solid #e6def7;border-radius:16px;outline:none}
+input[type=text]:focus{border-color:#a66cff}
+.fb{margin-top:12px;padding:12px 14px;border-radius:14px;font-size:17px;font-weight:700;animation:pop .3s}
+.fb.ok{background:#d3f9d8;color:#1b5e20}.fb.no{background:#ffe3e3;color:#a61e1e}
+.fb.warn{background:#fff3bf;color:#7a5a00;font-weight:600;font-size:15px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.btn{border:none;border-radius:16px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;background:#efe6d4;color:#2b2350;box-shadow:0 4px 0 #d6c9ad}
+.btn.go{background:#6c5ce7;color:#fff;box-shadow:0 4px 0 #4b3bb8}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn:disabled{opacity:.35;cursor:default}
+.fc{perspective:900px;cursor:pointer;margin-top:10px}
+.fc-in{position:relative;min-height:220px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:26px;font-weight:800}
+.front{background:var(--c,#6c5ce7);color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.back{background:#fff;color:#2b2350;transform:rotateY(180deg);font-size:21px;font-weight:700;border:4px solid var(--c,#6c5ce7);box-shadow:0 6px 0 #e8dcc4}
+.face small{font-size:13px;opacity:.8;margin-top:10px;font-weight:600}
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mg button{text-align:left;font-size:14px;padding:10px}
-.mg button.sel{background:#f4a300;border-color:#b57600}.mg button.done{background:#c9efe3;border-color:#2a9d8f;opacity:.6}
-.mg button.bad{background:#fadadd}
-.big{font-size:40px;font-weight:700}
-</style></head><body><div class="w">
-<h1>History Test 4: Central Asia</h1><div class="sub">Chapter 7 (7.1–7.5) + Geography p. A6, Asia Physical p. A35, U.S. States &amp; Capitals pp. A58–A59 · Test Thu, Dec 3</div>
+.mg button{width:100%;margin-bottom:8px;text-align:left;font:inherit;font-size:15px;font-weight:700;padding:12px;border-radius:14px;border:3px solid #e6def7;background:#faf8ff;cursor:pointer;color:#2b2350}
+.mg button.sel{background:#fff3bf;border-color:#fab005}
+.mg button.done{background:#d3f9d8;border-color:#2f9e44;opacity:.55}
+.mg button.bad{background:#ffe3e3;border-color:#e03131;animation:shake .35s}
+.big{font-size:54px;font-weight:900;color:#6c5ce7}
+.stars{font-size:44px;letter-spacing:6px;margin:4px 0}
+.center{text-align:center}
+.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-120px);background:#2b2350;color:#fff;padding:12px 18px;border-radius:999px;font-weight:800;z-index:50;transition:transform .35s;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.best{font-size:13px;color:#6b6290;font-weight:700}
+</style>
+</head><body><div class="w">
+<div class="hero"><div class="mascot">🐻</div><h1>History Test 4: Central Asia</h1><div class="sub">Chapter 7 · Geography A6 · Asia Physical A35 · U.S. States &amp; Capitals<br>📅 Test: Thu, Dec 3</div></div>
+<div class="hud" id="hud"></div>
 <div class="tabs" id="tabs"></div><div class="chips" id="chips"></div><div id="app"></div></div>
+<div class="toast" id="toast"></div>
 <script>
+
 const $=s=>document.querySelector(s);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -356,17 +399,52 @@ B('7.5','The capital of Turkmenistan is ___.','Ashgabat')];
 const T=[...T7,...GEO_T,...ASIA_T,...US_T];
 const Q=[...Q7,...GEO_Q,...ASIA_Q,...US_Q];
 const SECS=['All','7.1','7.2','7.3','7.4','7.5','A6','A35','US'];
-const SEC_LABEL={A6:'Geography A6',A35:'Asia Physical A35',US:'States & Capitals'};
+const SEC_LABEL={A6:'🌊 Oceans & Continents',A35:'⛰️ Asia Map',US:'🇺🇸 States & Capitals'};
 const EXTRA=['A6','A35','US'];const TEST_N=35,TEST_EXTRA=10;
-/* ===== App (expects T, Q, SECS, SEC_LABEL, TEST_N) ===== */
+const KEY='maxquiz-htest4';
+/* ===== Fun app (expects T, Q, SECS, SEC_LABEL, EXTRA, TEST_N, TEST_EXTRA, KEY) ===== */
+const COLORS=['#6c5ce7','#f76707','#1c7ed6','#2f9e44','#e64980','#0ca678','#ae3ec9','#f59f00','#d6336c'];
+const secColor=s=>s==='All'?'#2b2350':COLORS[Math.max(0,SECS.indexOf(s)-1)%COLORS.length];
+const CHEER=['Awesome! 🎉','Great job! 🌟','You got it! 💪','Super! 🚀','Nailed it! 🎯','Brilliant! 🧠','Way to go! 🙌'];
+const OOPS=['Almost! 💛','Nice try! 🌱','Keep going! 💪','You’ll get it next time! ✨'];
+const pick=a=>a[Math.random()*a.length|0];
 let mode='fc',sec='All',st={};
 const secOf=x=>Array.isArray(x)?x[0]:x.s;
 const pool=a=>sec==='All'?a:a.filter(x=>secOf(x)===sec);
 const label=s=>SEC_LABEL[s]||s;
 
+/* --- saved progress (stars, best scores) --- */
+let S={xp:0,best:{},sound:true};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let streak=0;
+const level=()=>1+Math.floor(S.xp/100);
+
+/* --- sounds --- */
+let AC;
+function beep(notes){
+ if(!S.sound)return;
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  notes.forEach(([f,t,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;
+   g.gain.setValueAtTime(.0001,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(.18,AC.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+t+d);
+   o.connect(g).connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+d+.05)})}catch(e){}
+}
+const sGood=()=>beep([[660,0,.12],[880,.1,.18]]);
+const sBad=()=>beep([[260,0,.18],[200,.15,.22]]);
+const sWin=()=>beep([[523,0,.15],[659,.15,.15],[784,.3,.15],[1047,.45,.35]]);
+
+function toast(t){let e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1600)}
+function gain(n){const before=level();S.xp+=n;save();if(level()>before){toast('⬆️ Level '+level()+'! Keep it up!');sWin()}hud()}
+
+function hud(){
+ $('#hud').innerHTML=`<span class="pill lvl">🏅 Level ${level()}</span><span class="pill star">⭐ ${S.xp} stars</span><span class="pill fire">🔥 Streak ${streak}</span><span class="pill"><button id="snd">${S.sound?'🔊':'🔇'}</button></span>`;
+ $('#snd').onclick=()=>{S.sound=!S.sound;save();hud()};
+}
 function head(){
- $('#tabs').innerHTML=[['fc','Flashcards'],['qz','Quiz'],['mt','Matching'],['ts','Practice Test']].map(([k,n])=>`<button class="${mode===k?'on':''}" data-m="${k}">${n}</button>`).join('');
- $('#chips').innerHTML=SECS.map(s=>`<button class="${sec===s?'on':''}" data-s="${s}">${s==='All'?'All sections':label(s)}</button>`).join('');
+ document.documentElement.style.setProperty('--c',secColor(sec));
+ $('#tabs').innerHTML=[['fc','🃏','Flashcards'],['qz','❓','Quiz'],['mt','🧩','Match'],['ts','🏆','Test']].map(([k,i,n])=>`<button class="${mode===k?'on':''}" data-m="${k}"><span>${i}</span>${n}</button>`).join('');
+ $('#chips').innerHTML=SECS.map(s=>`<button style="--c:${secColor(s)}" class="${sec===s?'on':''}" data-s="${s}">${s==='All'?'⭐ All':label(s)}</button>`).join('');
+ hud();
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -376,45 +454,46 @@ document.addEventListener('click',e=>{
 function start(){head();({fc:fcInit,qz:qzInit,mt:mtInit,ts:tsInit})[mode]()}
 
 /* Flashcards */
-function fcInit(){st={d:shuf(pool(T)),i:0,f:false,k:0};fcDraw()}
+function fcInit(){st={d:shuf(pool(T)),i:0,k:0};fcDraw()}
 function fcDraw(){
  const c=st.d[st.i];
- $('#app').innerHTML=`<div class="meta"><span>Card ${st.i+1} of ${st.d.length}</span><span>Know it: ${st.k}</span></div>
- <div class="bar"><i style="width:${(st.i)/st.d.length*100}%"></i></div>
- <div class="card fc" id="fc" tabindex="0" role="button"><div>${st.f?esc(c[2]):'<b>'+esc(c[1])+'</b>'}<small>${st.f?label(c[0]):'Tap to flip'}</small></div></div>
- <div class="nav"><button id="pv">Back</button><button id="kn">I know it</button><button class="go" id="nx">Next</button></div>`;
- const flip=()=>{st.f=!st.f;fcDraw()};
+ $('#app').innerHTML=`<div class="meta"><span>Card ${st.i+1} / ${st.d.length}</span><span>✅ Know it: ${st.k}</span></div>
+ <div class="bar"><i style="width:${(st.i+1)/st.d.length*100}%"></i></div>
+ <div class="fc" id="fc" tabindex="0" role="button" style="--c:${secColor(c[0])}"><div class="fc-in">
+  <div class="face front">${esc(c[1])}<small>${esc(label(c[0]))} · tap to flip 👆</small></div>
+  <div class="face back">${esc(c[2])}<small>${esc(c[1])}</small></div></div></div>
+ <div class="nav"><button class="btn" id="pv" ${st.i===0?'disabled':''}>◀ Back</button><button class="btn" id="kn">👍 I know it</button><button class="btn go" id="nx">Next ▶</button></div>`;
+ const flip=()=>$('#fc').classList.toggle('flip');
  $('#fc').onclick=flip;$('#fc').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
- $('#pv').onclick=()=>{if(st.i>0){st.i--;st.f=false;fcDraw()}};
- const nx=()=>{st.f=false;if(st.i<st.d.length-1){st.i++;fcDraw()}else{$('#app').innerHTML=`<div class="card" style="text-align:center"><div class="big">${st.k}/${st.d.length}</div><p>cards you knew</p><button class="go" onclick="fcInit()">Shuffle again</button></div>`}};
- $('#nx').onclick=nx;$('#kn').onclick=()=>{st.k++;nx()};
+ $('#pv').onclick=()=>{if(st.i>0){st.i--;fcDraw()}};
+ const nx=()=>{if(st.i<st.d.length-1){st.i++;fcDraw()}else{sWin();$('#app').innerHTML=`<div class="card center"><div style="font-size:60px">🎓</div><div class="big">${st.k}/${st.d.length}</div><p><b>cards you knew!</b></p><button class="btn go" onclick="fcInit()">🔀 Shuffle again</button></div>`}};
+ $('#nx').onclick=nx;$('#kn').onclick=()=>{st.k++;gain(1);nx()};
 }
 
 /* Quiz + Test */
-function qzInit(){st={q:shuf(pool(Q)),i:0,s:0,done:false,wrong:[],title:'Quiz'};qzDraw()}
+function qzInit(){st={q:shuf(pool(Q)).slice(0,20),i:0,s:0,done:false,wrong:[],title:'Quiz',key:'qz-'+sec};qzDraw()}
 function tsInit(){
  let p=pool(Q);
- if(sec==='All'){ // balance: mostly chapter questions + some states & geography
-  const ch=shuf(p.filter(x=>!EXTRA.includes(x.s))), ex=shuf(p.filter(x=>EXTRA.includes(x.s)));
-  p=[...ch.slice(0,TEST_N-TEST_EXTRA),...ex.slice(0,TEST_EXTRA)];
- } else p=shuf(p).slice(0,TEST_N);
- st={q:shuf(p),i:0,s:0,done:false,wrong:[],title:'Practice Test'};qzDraw();
+ if(sec==='All'){const ch=shuf(p.filter(x=>!EXTRA.includes(x.s))),ex=shuf(p.filter(x=>EXTRA.includes(x.s)));p=[...ch.slice(0,TEST_N-TEST_EXTRA),...ex.slice(0,TEST_EXTRA)]}
+ else p=shuf(p).slice(0,TEST_N);
+ st={q:shuf(p),i:0,s:0,done:false,wrong:[],title:'Practice Test',key:'ts-'+sec};qzDraw();
 }
 function qzDraw(){
  if(st.i>=st.q.length)return qzEnd();
  const q=st.q[st.i];st.done=false;
+ const col=secColor(q.s);
  let body='';
- if(q.k==='mc'){st.o=shuf([q.a,...q.w]);body=st.o.map((o,n)=>`<button class="o" data-n="${n}">${esc(o)}</button>`).join('')}
- else if(q.k==='tf')body=`<button class="o" data-n="1">True</button><button class="o" data-n="0">False</button>`;
- else body=`<input type="text" id="fi" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"><div class="nav"><button class="go" id="ck">Check</button></div>`;
- $('#app').innerHTML=`<div class="meta"><span>${st.title} · ${st.i+1} of ${st.q.length} · ${esc(label(q.s))}</span><span>Score: ${st.s}</span></div>
+ if(q.k==='mc'){st.o=shuf([q.a,...q.w]);body=st.o.map((o,n)=>`<button class="o" data-n="${n}"><span class="k">${'ABCD'[n]}</span>${esc(o)}</button>`).join('')}
+ else if(q.k==='tf')body=`<div class="tf"><button class="o" data-n="1">👍 True</button><button class="o" data-n="0">👎 False</button></div>`;
+ else body=`<input type="text" id="fi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer…" aria-label="Your answer"><div class="nav"><span></span><button class="btn go" id="ck">Check ✔</button></div>`;
+ $('#app').innerHTML=`<div class="meta"><span>${st.title} · ${st.i+1} / ${st.q.length}</span><span>⭐ ${st.s}</span></div>
  <div class="bar"><i style="width:${st.i/st.q.length*100}%"></i></div>
- <div class="card"><div class="q">${esc(q.q)}</div>${body}<div id="fb"></div><div class="nav"><span></span><button class="go" id="nx" style="display:none">${st.i===st.q.length-1?'See results':'Next'}</button></div></div>`;
+ <div class="card" style="--c:${col}"><span class="tag" style="--c:${col}">${esc(label(q.s))}</span><div class="q">${esc(q.q)}</div>${body}<div id="fb"></div><div class="nav"><span></span><button class="btn go" id="nx" style="display:none">${st.i===st.q.length-1?'See results 🏁':'Next ▶'}</button></div></div>`;
  $('#nx').onclick=()=>{st.i++;qzDraw()};
  if(q.k==='fill'){const go=()=>{if(st.done)return;fin(q,norm($('#fi').value),$('#fi').value.trim()!=='')};$('#ck').onclick=go;$('#fi').onkeydown=e=>{if(e.key==='Enter')go()};$('#fi').focus()}
  else document.querySelectorAll('.o').forEach(b=>b.onclick=()=>{if(st.done)return;const n=+b.dataset.n;
   const ok=q.k==='mc'?st.o[n]===q.a:(n===1)===q.a;
-  document.querySelectorAll('.o').forEach((x,m)=>{const isC=q.k==='mc'?st.o[m]===q.a:(m===1)===q.a;if(isC)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+  document.querySelectorAll('.o').forEach((x,m)=>{const v=+x.dataset.n;const isC=q.k==='mc'?st.o[v]===q.a:(v===1)===q.a;if(isC)x.classList.add('ok');else if(x===b)x.classList.add('no')});
   fin(q,null,true,ok)});
 }
 function fin(q,val,has,okIn){
@@ -422,48 +501,60 @@ function fin(q,val,has,okIn){
  st.done=true;
  const ok=q.k==='fill'?q.a.some(a=>norm(a)===val):okIn;
  const ans=q.k==='tf'?(q.a?'True':'False'):q.k==='mc'?q.a:q.a[0];
- if(ok)st.s++;else st.wrong.push(q);
- $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'Correct!':'Not quite. Answer: <b>'+esc(ans)+'</b>'}</div>${q.c?'<div class="fb" style="background:#fff6dc">This one isn’t from the scanned pages. Double-check with the book.</div>':''}`;
+ if(ok){st.s++;streak++;gain(streak>=5?3:2);sGood();if(streak>0&&streak%5===0)toast('🔥 '+streak+' in a row! Bonus stars!')}
+ else{streak=0;hud();sBad();st.wrong.push(q)}
+ if(q.k==='fill')$('#fi').classList.add(ok?'ok':'no');
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?pick(CHEER):pick(OOPS)+' The answer is <b>'+esc(ans)+'</b>'}</div>${q.c?'<div class="fb warn">📖 This one isn’t from the scanned pages. Double-check with the book.</div>':''}`;
  if(q.k==='fill'){$('#fi').disabled=true;$('#ck').style.display='none'}
  $('#nx').style.display='';$('#nx').focus();
 }
 function qzEnd(){
  const p=Math.round(st.s/st.q.length*100);
- $('#app').innerHTML=`<div class="card" style="text-align:center"><div class="big">${st.s}/${st.q.length}</div><p>${p}%${p>=90?' Amazing!':p>=70?' Nice work!':' Keep practicing, you’ll get it!'}</p>
- <button class="go" onclick="${st.title==='Practice Test'?'tsInit()':'qzInit()'}">Try again</button>
- ${st.wrong.length?`<button onclick="redo()">Redo ${st.wrong.length} missed</button> <button onclick="rev()">Review</button>`:''}</div><div id="rv"></div>`;
- if(p>=90)confetti();
+ const stars=p>=90?3:p>=70?2:p>=50?1:0;
+ const prev=S.best[st.key]||0,newBest=p>prev;
+ if(newBest){S.best[st.key]=p;save()}
+ const msg=p===100?'PERFECT! You’re a history champion! 🏆':p>=90?'Amazing work! 🌟':p>=70?'Nice work! Almost there! 💪':'Keep practicing — you’re learning! 🌱';
+ $('#app').innerHTML=`<div class="card center">
+  <div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+  <div class="big">${st.s}/${st.q.length}</div>
+  <p style="font-size:20px;font-weight:800;margin:6px 0">${msg}</p>
+  <p class="best">${newBest?'🎉 New best score!':'Best: '+prev+'%'} · ${esc(st.title)} · ${esc(sec==='All'?'All sections':label(sec))}</p>
+  <div class="nav" style="justify-content:center;flex-wrap:wrap">
+   <button class="btn go" onclick="${st.title==='Practice Test'?'tsInit()':'qzInit()'}">🔁 Try again</button>
+   ${st.wrong.length?`<button class="btn" onclick="redo()">❗ Redo ${st.wrong.length} missed</button><button class="btn" onclick="rev()">👀 Review</button>`:''}
+  </div></div><div id="rv"></div>`;
+ if(p>=70){sWin();confetti()}
 }
-function redo(){st={q:shuf(st.wrong),i:0,s:0,done:false,wrong:[],title:'Missed'};qzDraw()}
+function redo(){st={q:shuf(st.wrong),i:0,s:0,done:false,wrong:[],title:'Missed',key:'missed'};qzDraw()}
 function rev(){
- $('#rv').innerHTML=st.wrong.map(q=>`<div class="card"><div class="q" style="font-size:16px">${esc(q.q)}</div><div class="fb ok">${esc(q.k==='tf'?(q.a?'True':'False'):q.k==='mc'?q.a:q.a[0])}</div></div>`).join('');
+ $('#rv').innerHTML=st.wrong.map(q=>`<div class="card" style="--c:${secColor(q.s)}"><div class="q" style="font-size:17px;margin:4px 0 8px">${esc(q.q)}</div><div class="fb ok">✅ ${esc(q.k==='tf'?(q.a?'True':'False'):q.k==='mc'?q.a:q.a[0])}</div></div>`).join('');
 }
 function confetti(){
- const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;pointer-events:none;width:100%;height:100%';
+ const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:40';
  c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const x=c.getContext('2d');
- const ps=Array.from({length:120},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height/2,v:2+Math.random()*4,r:4+Math.random()*5,c:['#f4a300','#2a9d8f','#d6455d','#14324a'][Math.random()*4|0]}));
- let f=0;(function t(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.v;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r)});if(++f<150)requestAnimationFrame(t);else c.remove()})();
+ const ps=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height/2,v:2+Math.random()*4,s:(Math.random()-.5)*2,r:5+Math.random()*6,a:Math.random()*6,c:COLORS[Math.random()*COLORS.length|0]}));
+ let f=0;(function t(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.v;p.x+=p.s;p.a+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.5);x.restore()});if(++f<170)requestAnimationFrame(t);else c.remove()})();
 }
 
 /* Matching */
 function mtInit(){
- const set=shuf(pool(T)).slice(0,8).map(x=>({0:x[0],1:x[1],2:x[2]}));
+ const set=shuf(pool(T)).slice(0,6).map(x=>({0:x[0],1:x[1],2:x[2]}));
  st={set,t:shuf(set),d:shuf(set),a:null,n:0,tries:0};mtDraw();
 }
 function mtDraw(){
- $('#app').innerHTML=`<div class="meta"><span>Matched ${st.n} of ${st.set.length}</span><span>Misses: ${st.tries}</span></div>
+ const fin=st.n===st.set.length;
+ $('#app').innerHTML=`<div class="meta"><span>🧩 Matched ${st.n} / ${st.set.length}</span><span>Misses: ${st.tries}</span></div>
  <div class="bar"><i style="width:${st.n/st.set.length*100}%"></i></div>
- <div class="card"><p style="margin-top:0">Tap a term, then tap its meaning.</p><div class="mg">
- <div>${st.t.map((x,i)=>`<button style="width:100%;margin-bottom:8px" data-t="${i}" class="${x.done?'done':''}">${esc(x[1])}</button>`).join('')}</div>
- <div>${st.d.map((x,i)=>`<button style="width:100%;margin-bottom:8px" data-d="${i}" class="${x.done?'done':''}">${esc(x[2])}</button>`).join('')}</div></div>
- ${st.n===st.set.length?`<p style="text-align:center"><b>All matched!</b></p><button class="go" onclick="mtInit()">New set</button>`:''}</div>`;
- if(st.a!==null)document.querySelector(`[data-t="${st.a}"]`).classList.add('sel');
+ <div class="card"><p style="margin-top:0;font-weight:700">Tap a word 👈 then tap what it means 👉</p><div class="mg">
+ <div>${st.t.map((x,i)=>`<button data-t="${i}" class="${x.done?'done':''} ${st.a===i?'sel':''}">${esc(x[1])}</button>`).join('')}</div>
+ <div>${st.d.map((x,i)=>`<button data-d="${i}" class="${x.done?'done':''}">${esc(x[2])}</button>`).join('')}</div></div>
+ ${fin?`<div class="center"><div style="font-size:50px">🏅</div><p><b>All matched${st.tries===0?' with no misses!':'!'}</b></p><button class="btn go" onclick="mtInit()">🔀 New set</button></div>`:''}</div>`;
  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(st.t[b.dataset.t].done)return;st.a=+b.dataset.t;mtDraw()});
  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{
   if(st.a===null||st.d[b.dataset.d].done)return;
   const t=st.t[st.a],d=st.d[b.dataset.d];
-  if(t===d){t.done=true;st.n++;st.a=null;mtDraw()}
-  else{st.tries++;st.a=null;mtDraw();const nb=document.querySelector(`[data-d="${b.dataset.d}"]`);nb.classList.add('bad');setTimeout(()=>nb&&nb.classList.remove('bad'),600)}
+  if(t===d){t.done=true;st.n++;st.a=null;sGood();gain(1);mtDraw();if(st.n===st.set.length){sWin();confetti()}}
+  else{st.tries++;st.a=null;sBad();mtDraw();const nb=document.querySelector(`[data-d="${b.dataset.d}"]`);nb.classList.add('bad')}
  });
 }
 start();
